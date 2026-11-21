@@ -672,7 +672,10 @@
       "tablet": "Añadir comprimidos"
     },
     "blendRemove": "Quitar {{name}}",
-    "blendTogether": "Van en la misma jeringa, en una sola carga."
+    "blendTogether": "Van en la misma jeringa, en una sola carga.",
+    "supplier": "Proveedor",
+    "noSupplier": "Sin proveedor",
+    "price": "Precio"
   },
   "calculator": {
     "title": "Calculadora de reconstitución",
@@ -1028,7 +1031,8 @@
       "plan": "Mi pauta",
       "tools": "Herramientas",
       "health": "Salud",
-      "app": "App"
+      "app": "App",
+      "stock": "Stock"
     },
     "items": {
       "protocols": "Pautas",
@@ -1042,7 +1046,10 @@
       "share": "Compartir",
       "export": "Exportar",
       "settings": "Ajustes",
-      "access": "Accesos"
+      "access": "Accesos",
+      "day": "Mi día",
+      "supplements": "Suplementos",
+      "suppliers": "Proveedores"
     },
     "hints": {
       "protocols": "Sustancias, dosis y días",
@@ -1056,7 +1063,10 @@
       "share": "Enseña tu control a tu médico",
       "export": "CSV y copia de seguridad",
       "settings": "Perfil, tema e idioma",
-      "access": "Quién puede usar Titra"
+      "access": "Quién puede usar Titra",
+      "day": "Lo tomado, lo que queda y mañana",
+      "supplements": "Vitaminas, minerales y demás",
+      "suppliers": "Tus sitios, el favorito y cuál rinde más"
     },
     "badge": {
       "active_one": "{{count}} activa",
@@ -2331,5 +2341,156 @@
     "ariaSmooth": "Incluye la línea de tendencia.",
     "empty": "Sin registros en este periodo",
     "target": "Objetivo"
+  },
+  "vialEnd": {
+    "action": "Se acabó",
+    "actionAria": "Se acabó {{label}}",
+    "title": "Se acabó el vial",
+    "confirm": "Cerrar el vial",
+    "gave_one": "Dio {{drawn}} de {{total}} en {{count}} toma",
+    "gave_other": "Dio {{drawn}} de {{total}} en {{count}} tomas",
+    "how": "¿Cómo terminó?",
+    "reason": {
+      "early": "Se acabó antes de tiempo",
+      "used_up": "Se gastó como estaba previsto",
+      "expired": "Caducó",
+      "lost": "Se perdió o se rompió"
+    },
+    "reasonHint": {
+      "early": "La cuenta decía que quedaba y ya no sale nada",
+      "used_up": "Dio las tomas que tocaba",
+      "expired": "Pasó su fecha o los 28 días con agua",
+      "lost": "Se cayó, se contaminó o no aparece"
+    },
+    "short_one": "Faltaron {{mg}}: {{count}} toma de {{dose}}.",
+    "short_other": "Faltaron {{mg}}: unas {{count}} tomas de {{dose}}.",
+    "shortNone": "Las tomas registradas no explican el hueco.",
+    "why": "Suele ser el espacio muerto de la jeringa, burbujas o leer un poco por encima. Pasa a casi todo el mundo.",
+    "done": "{{label}} cerrado",
+    "closed": "{{reason}} · dio {{drawn}} de {{total}}"
+  },
+  "day": {
+    "title": "Mi día",
+    "today": "Hoy",
+    "backToToday": "Hoy",
+    "week": "Semana",
+    "prevWeek": "Semana anterior",
+    "nextWeek": "Semana siguiente",
+    "stripAria": "{{taken}} de {{total}} tomas",
+    "seeWeek": "Ver",
+    "planned": "Planificado",
+    "soFar": "Llevas",
+    "done": "Tomado",
+    "takesPlanned_one": "{{count}} toma planificada",
+    "takesPlanned_other": "{{count}} tomas planificadas",
+    "left_one": "Queda {{count}}",
+    "left_other": "Quedan {{count}}",
+    "missed_one": "{{count}} perdida",
+    "missed_other": "{{count}} perdidas",
+    "allDone": "Todo hecho",
+    "part": {
+      "smallHours": "Madrugada",
+      "morning": "Mañana",
+      "afternoon": "Tarde",
+      "evening": "Noche",
+      "night": "Después de medianoche"
+    },
+    "status": {
+      "taken": "Hecho",
+      "due": "Toca",
+      "upcoming": "Pendiente",
+      "missed": "Perdida"
+    },
+    "extra": "fuera de pauta",
+    "markAria": "Marcar {{name}} como tomado",
+    "unmarkAria": "Desmarcar {{name}}",
+    "logAria": "Registrar {{name}}",
+    "empty": "Tu día empieza aquí",
+    "emptyHint": "Crea una pauta o añade tus suplementos y aquí verás cada toma del día.",
+    "emptyDay": "Nada planificado este día",
+    "emptyDayHint": "Ni pautas ni suplementos tocan este día.",
+    "manageSupplements": "Gestionar suplementos",
+    "addSupplements": "Añadir suplementos"
+  },
+  "supplements": {
+    "eyebrow": "Además de los péptidos",
+    "title": "Suplementos",
+    "add": "Añadir suplemento",
+    "edit": "Editar suplemento",
+    "name": "Nombre",
+    "namePlaceholder": "Vitamina D3, magnesio…",
+    "type": "Tipo",
+    "kind": {
+      "vitamin": "Vitamina",
+      "mineral": "Mineral",
+      "omega": "Omega",
+      "amino": "Aminoácido",
+      "herbal": "Planta",
+      "other": "Otro"
+    },
+    "amount": "Cantidad por toma",
+    "unit": "Unidad",
+    "unitShort": {
+      "mg": "mg",
+      "mcg": "mcg",
+      "g": "g",
+      "UI": "UI",
+      "caps": "cáps.",
+      "ml": "ml"
+    },
+    "times": "Horas",
+    "time": "Hora",
+    "addTime": "Otra hora",
+    "days": "Días",
+    "everyDay": "Todos los días",
+    "someDays": "Solo los días marcados",
+    "notesPlaceholder": "Con comida, separado del hierro…",
+    "active": "Lo estoy tomando",
+    "activeHint": "Si lo pausas sale de Mi día, pero conservas su historial.",
+    "delete": "Borrar suplemento",
+    "saved": "{{name}} guardado",
+    "deleted": "{{name}} borrado",
+    "empty": "Sin suplementos todavía",
+    "emptyHint": "Añade lo que tomes a diario y márcalo cada día en Mi día.",
+    "sectionActive": "Tomando",
+    "sectionPaused": "En pausa",
+    "suggestions": "Los más habituales",
+    "disclaimer": "Solo guarda el nombre y la unidad: la cantidad es la de tu etiqueta o la que te haya indicado tu médico.",
+    "toDay": "Marcar las tomas de hoy",
+    "constancyAria": "{{taken}} de {{planned}} tomas en las últimas 2 semanas"
+  },
+  "suppliers": {
+    "eyebrow": "Dónde compras",
+    "title": "Proveedores",
+    "add": "Añadir proveedor",
+    "edit": "Editar proveedor",
+    "editAria": "Editar {{name}}",
+    "name": "Nombre",
+    "url": "Enlace",
+    "urlHint": "Tu web, tu chat o tu tienda. Solo lo ves tú.",
+    "urlInvalid": "No parece una dirección web",
+    "notesPlaceholder": "Código de descuento, envío, a quién escribir…",
+    "delete": "Borrar proveedor",
+    "saved": "{{name}} guardado",
+    "deleted": "{{name}} borrado",
+    "empty": "Sin proveedores todavía",
+    "emptyHint": "Guarda tus sitios con su enlace y elige un favorito. Al añadir un vial podrás decir de dónde es y cuánto costó, y aquí verás cuál rinde más.",
+    "yours_one": "Tu proveedor",
+    "yours_other": "Tus {{count}} proveedores",
+    "favorite": "Favorito",
+    "favoriteAria": "Marcar {{name}} como favorito",
+    "favorited": "{{name}} es tu favorito",
+    "unfavorited": "Sin favorito",
+    "vials": "Viales",
+    "perMg": "€ por mg",
+    "perMgAria": "{{value}} por mg",
+    "yield": "Rinde",
+    "earlyCount_one": "{{early}} de {{count}} vial se acabó antes",
+    "earlyCount_other": "{{early}} de {{count}} viales se acabaron antes",
+    "spent": "{{value}} gastados",
+    "compare": "Comparar",
+    "gives": "da el {{pct}} %",
+    "compareHint": "Con tus viales: el precio por mg y cuánto de lo que dice la etiqueta llegó a la jeringa. Cierra cada vial con «Se acabó» para que la comparación sea fiable.",
+    "howTo": "Para comparar, elige el proveedor y el precio al añadir un vial, y ciérralo con «Se acabó» cuando termine."
   }
 }

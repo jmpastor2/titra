@@ -28,6 +28,9 @@ import type {
   ProtocolRow,
   ProtocolStatus,
   SavedProtocolRow,
+  SupplementLogRow,
+  SupplementRow,
+  SupplierRow,
   SymptomRow,
 } from './database.types'
 
@@ -50,6 +53,9 @@ export const qk = {
   clinicBundle: (uid: string) => ['clinic_bundle', uid] as const,
   savedProtocols: (uid: string) => ['saved_protocols', uid] as const,
   alertDismissals: (uid: string) => ['alert_dismissals', uid] as const,
+  suppliers: (pid: string) => ['suppliers', pid] as const,
+  supplements: (pid: string) => ['supplements', pid] as const,
+  supplementLogs: (pid: string, window: number) => ['supplement_logs', pid, window] as const,
 }
 
 /**
@@ -63,6 +69,8 @@ export const mk = {
   deleteDoses: ['delete-doses'] as const,
   addMeasurement: ['add-measurement'] as const,
   deleteMeasurement: ['delete-measurement'] as const,
+  logSupplement: ['log-supplement'] as const,
+  unlogSupplement: ['unlog-supplement'] as const,
 }
 
 /** Call once on the app's client, before paused writes are resumed. */
@@ -72,6 +80,8 @@ export function registerMutationDefaults(qc: QueryClient) {
   qc.setMutationDefaults(mk.deleteDoses, { mutationFn: deleteDoses })
   qc.setMutationDefaults(mk.addMeasurement, { mutationFn: insertMeasurements })
   qc.setMutationDefaults(mk.deleteMeasurement, { mutationFn: deleteMeasurement })
+  qc.setMutationDefaults(mk.logSupplement, { mutationFn: insertSupplementLogs })
+  qc.setMutationDefaults(mk.unlogSupplement, { mutationFn: deleteSupplementLogs })
 }
 
 /**
@@ -559,6 +569,189 @@ export function useArchiveInventory(patientId: string) {
   })
 }
 
+/* ------------------------------ Suppliers ------------------------------ */
+
+/** The places the person buys from, favourite first. */
+export const suppliersOptions = (patientId: string) =>
+  queryOptions({
+    queryKey: qk.suppliers(patientId),
+    queryFn: async (): Promise<SupplierRow[]> => {
+      const sb = requireSupabase()
+      return unwrap(
+        await sb
+          .from('suppliers')
+          .select('*')
+          .eq('patient_id', patientId)
+          .order('favorite', { ascending: false })
+          .order('name'),
+      )
+    },
+  })
+
+export function useSuppliers(patientId: string | undefined) {
+  return useQuery({ ...suppliersOptions(patientId ?? ''), enabled: Boolean(patientId) })
+}
+
+export function useSaveSupplier(patientId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: Insert<'suppliers'> & { id?: string }) => {
+      const sb = requireSupabase()
+      if (input.id) {
+        const { id, ...patch } = input
+        return unwrap(await sb.from('suppliers').update(patch).eq('id', id).select('*').single())
+      }
+      return unwrap(await sb.from('suppliers').insert(input).select('*').single())
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.suppliers(patientId) }),
+  })
+}
+
+/**
+ * Make one supplier the favourite (or none, with `id` null). The database allows one per
+ * person, so the current one is cleared first.
+ */
+export function useSetFavoriteSupplier(patientId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (id: string | null) => {
+      const sb = requireSupabase()
+      const cleared = await sb
+        .from('suppliers')
+        .update({ favorite: false })
+        .eq('patient_id', patientId)
+        .eq('favorite', true)
+      if (cleared.error) throw apiError(cleared.error, cleared.status)
+      if (id) unwrap(await sb.from('suppliers').update({ favorite: true }).eq('id', id).select('*'))
+    },
+    onSettled: () => qc.invalidateQueries({ queryKey: qk.suppliers(patientId) }),
+  })
+}
+
+export function useDeleteSupplier(patientId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const sb = requireSupabase()
+      const { error, status } = await sb.from('suppliers').delete().eq('id', id)
+      if (error) throw apiError(error, status)
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: qk.suppliers(patientId) })
+      // Its vials stay, without a supplier (on delete set null).
+      void qc.invalidateQueries({ queryKey: qk.inventory(patientId) })
+    },
+  })
+}
+
+/* ------------------------------ Supplements ------------------------------ */
+
+export const supplementsOptions = (patientId: string) =>
+  queryOptions({
+    queryKey: qk.supplements(patientId),
+    queryFn: async (): Promise<SupplementRow[]> => {
+      const sb = requireSupabase()
+      return unwrap(
+        await sb
+          .from('supplements')
+          .select('*')
+          .eq('patient_id', patientId)
+          .order('active', { ascending: false })
+          .order('name'),
+      )
+    },
+  })
+
+export function useSupplements(patientId: string | undefined) {
+  return useQuery({ ...supplementsOptions(patientId ?? ''), enabled: Boolean(patientId) })
+}
+
+export function useSaveSupplement(patientId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (input: Insert<'supplements'> & { id?: string }) => {
+      const sb = requireSupabase()
+      if (input.id) {
+        const { id, ...patch } = input
+        return unwrap(await sb.from('supplements').update(patch).eq('id', id).select('*').single())
+      }
+      return unwrap(await sb.from('supplements').insert(input).select('*').single())
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: qk.supplements(patientId) }),
+  })
+}
+
+export function useDeleteSupplement(patientId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationFn: async (id: string) => {
+      const sb = requireSupabase()
+      const { error, status } = await sb.from('supplements').delete().eq('id', id)
+      if (error) throw apiError(error, status)
+    },
+    onSuccess: () => {
+      void qc.invalidateQueries({ queryKey: qk.supplements(patientId) })
+      void qc.invalidateQueries({ queryKey: ['supplement_logs', patientId] })
+    },
+  })
+}
+
+/** Takes marked in the last `days` (one shared window, like doses), newest first. */
+export const supplementLogsOptions = (patientId: string, days: number) =>
+  queryOptions({
+    queryKey: qk.supplementLogs(patientId, fetchedWindow(days)),
+    queryFn: (): Promise<SupplementLogRow[]> => {
+      const sb = requireSupabase()
+      const since = subDays(new Date(), fetchedWindow(days)).toISOString()
+      return allPages((from, to) =>
+        sb
+          .from('supplement_logs')
+          .select('*')
+          .eq('patient_id', patientId)
+          .gte('taken_at', since)
+          .order('taken_at', { ascending: false })
+          .order('id')
+          .range(from, to),
+      )
+    },
+    select: (rows: SupplementLogRow[]) => sliceWindow<SupplementLogRow>('taken_at', days)(rows),
+  })
+
+export function useSupplementLogs(patientId: string | undefined, days = 60) {
+  const options = useMemo(() => supplementLogsOptions(patientId ?? '', days), [patientId, days])
+  return useQuery({ ...options, enabled: Boolean(patientId) })
+}
+
+async function insertSupplementLogs(rows: Insert<'supplement_logs'>[]) {
+  const sb = requireSupabase()
+  return unwrap(await sb.from('supplement_logs').insert(rows).select('*'))
+}
+
+async function deleteSupplementLogs(ids: string[]) {
+  const sb = requireSupabase()
+  const { error, status } = await sb.from('supplement_logs').delete().in('id', ids)
+  if (error) throw apiError(error, status)
+}
+
+/** Mark takes as done. Works offline: the write waits and is sent on reconnect. */
+export function useLogSupplement(patientId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationKey: mk.logSupplement,
+    mutationFn: insertSupplementLogs,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['supplement_logs', patientId] }),
+  })
+}
+
+export function useUnlogSupplement(patientId: string) {
+  const qc = useQueryClient()
+  return useMutation({
+    mutationKey: mk.unlogSupplement,
+    mutationFn: deleteSupplementLogs,
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['supplement_logs', patientId] }),
+  })
+}
+
 /* ------------------------------ Care links ------------------------------ */
 
 export interface CareLinkWithProfiles extends CareLinkRow {
@@ -902,5 +1095,7 @@ export function prefetchCore(qc: QueryClient, userId: string): Promise<unknown> 
     qc.prefetchQuery(inventoryOptions(userId)),
     qc.prefetchQuery(measurementsOptions(userId, SHARED_WINDOW_DAYS)),
     qc.prefetchQuery(alertDismissalsOptions(userId)),
+    qc.prefetchQuery(supplementsOptions(userId)),
+    qc.prefetchQuery(supplementLogsOptions(userId, SHARED_WINDOW_DAYS)),
   ])
 }

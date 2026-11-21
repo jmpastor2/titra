@@ -67,6 +67,9 @@ export function buildStore(now: Date = new Date(), options: LabOptions = {}): St
     saved_protocols: [],
     reminders: [],
     alert_dismissals: [],
+    suppliers: [],
+    supplements: [],
+    supplement_logs: [],
     access,
   }
   if (options.empty) return store
@@ -163,6 +166,10 @@ export function buildStore(now: Date = new Date(), options: LabOptions = {}): St
     form: 'vial',
     components: [],
     archived: false,
+    supplier_id: null,
+    price: null,
+    finished_at: null,
+    finish_reason: null,
     created_at: stamp,
     updated_at: stamp,
     ...over,
@@ -201,7 +208,75 @@ export function buildStore(now: Date = new Date(), options: LabOptions = {}): St
     components: [{ compoundId: 'ipamorelin', mg: 5 }],
     opened_at: cjc.start_date,
   })
-  store.inventory.push(vReta, vMots, vMotsSpare, vCjc)
+  // Where the vials came from, and an old vial that ran out early, for Proveedores.
+  const supplier = (name: string, favorite: boolean, url: string | null): Row => ({
+    id: crypto.randomUUID(),
+    patient_id: uid,
+    name,
+    url,
+    notes: null,
+    favorite,
+    created_at: stamp,
+    updated_at: stamp,
+  })
+  const shopA = supplier('Laboratorio Norte', true, 'https://example.com/norte')
+  const shopB = supplier('Tienda Sur', false, null)
+  store.suppliers = [shopA, shopB]
+  Object.assign(vReta, { supplier_id: shopA.id, price: 120 })
+  Object.assign(vMots, { supplier_id: shopB.id, price: 45 })
+  Object.assign(vMotsSpare, { supplier_id: shopB.id, price: 45 })
+  Object.assign(vCjc, { supplier_id: shopA.id, price: 60 })
+  const vOld = vial({
+    compound_id: 'mots-c',
+    label: 'MOTS-c 10 mg',
+    total_mg: 10,
+    remaining_mg: 0,
+    diluent_ml: 1,
+    concentration_mg_per_ml: 10,
+    archived: true,
+    supplier_id: shopB.id,
+    price: 40,
+    finished_at: day(addDays(now, -20)),
+    finish_reason: 'early',
+  })
+  store.inventory.push(vReta, vMots, vMotsSpare, vCjc, vOld)
+
+  // Supplements for Mi día: one every day twice, one on weekdays.
+  const supplement = (over: Row): Row => ({
+    id: crypto.randomUUID(),
+    patient_id: uid,
+    kind: 'other',
+    amount: null,
+    unit: 'mg',
+    times: ['09:00'],
+    weekdays: [],
+    active: true,
+    notes: null,
+    created_at: stamp,
+    updated_at: stamp,
+    ...over,
+  })
+  const vitD = supplement({ name: 'Vitamina D3', kind: 'vitamin', amount: 2000, unit: 'UI' })
+  const mag = supplement({
+    name: 'Magnesio',
+    kind: 'mineral',
+    amount: 300,
+    times: ['09:00', '22:00'],
+  })
+  const iron = supplement({ name: 'Hierro', kind: 'mineral', amount: 18, weekdays: [1, 3, 5] })
+  store.supplements = [vitD, mag, iron]
+  const morning = new Date(`${day(now)}T09:00`)
+  if (morning < now)
+    store.supplement_logs = [
+      {
+        id: crypto.randomUUID(),
+        patient_id: uid,
+        supplement_id: vitD.id,
+        planned_at: morning.toISOString(),
+        taken_at: new Date(morning.getTime() + 20 * 60_000).toISOString(),
+        created_at: stamp,
+      },
+    ]
 
   // Doses: every planned administration taken a few minutes late, except Monday's CJC
   // (missed) and one extra shot on the rest day.

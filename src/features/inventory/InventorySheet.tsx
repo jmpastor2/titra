@@ -2,12 +2,12 @@ import { useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { usePatientScope } from '@/app/scope'
 import { Button } from '@/components/ui/Button'
-import { Field, Input, Textarea } from '@/components/ui/Field'
+import { Field, Input, Select, Textarea } from '@/components/ui/Field'
 import { Sheet } from '@/components/ui/Sheet'
 import { useToast } from '@/components/ui/Toast'
 import { compoundById } from '@/content/compounds'
 import type { InventoryForm, InventoryRow, Json } from '@/data/database.types'
-import { useSaveInventory } from '@/data/hooks'
+import { useSaveInventory, useSuppliers } from '@/data/hooks'
 import { parseBlend } from '@/data/mappers'
 import { SubstancePicker } from '@/features/protocols/SubstancePicker'
 import { fmtNumber, toDateInputValue } from '@/lib/format'
@@ -90,6 +90,16 @@ function InventoryFormSheet({ onClose, editing, defaultCompoundId, preset }: Omi
   const [expiresAt, setExpiresAt] = useState(editing?.expires_at ?? '')
   const [lot, setLot] = useState(editing?.lot ?? '')
   const [storage, setStorage] = useState(editing?.storage_notes ?? '')
+  const suppliers = useSuppliers(patientId)
+  // A new vial starts on the favourite supplier; an edited one keeps its own.
+  const [supplierId, setSupplierId] = useState<string | null>(editing ? editing.supplier_id : null)
+  const chosenSupplier =
+    editing || supplierId !== null
+      ? supplierId
+      : (suppliers.data?.find((s) => s.favorite)?.id ?? null)
+  const [price, setPrice] = useState(editing?.price != null ? String(editing.price) : '')
+  const priceValue = price.trim() === '' ? null : num(price)
+  const priceOk = priceValue === null || priceValue >= 0
 
   const compound = compoundId ? compoundById(compoundId) : undefined
   const blendParts = blend.filter((b) => num(b.mg) > 0)
@@ -137,6 +147,7 @@ function InventoryFormSheet({ onClose, editing, defaultCompoundId, preset }: Omi
     const tot = num(total)
     if (!compoundId) return setPicker('primary')
     if (!(tot > 0)) return toast(t('errors.positive'), 'warn')
+    if (!priceOk) return toast(t('errors.positive'), 'warn')
     const patch = asReconstituted
       ? reconstitutionPatch({ total_mg: tot }, entry.waterMl, reconstitutedOn)
       : null
@@ -159,6 +170,8 @@ function InventoryFormSheet({ onClose, editing, defaultCompoundId, preset }: Omi
         expires_at: expiresAt || null,
         lot: lot.trim() || null,
         storage_notes: storage.trim() || null,
+        supplier_id: chosenSupplier,
+        price: priceValue,
       })
       toast(t('common.saved'), 'success')
       onClose()
@@ -291,6 +304,37 @@ function InventoryFormSheet({ onClose, editing, defaultCompoundId, preset }: Omi
                   value={expiresAt}
                   onChange={setExpiresAt}
                 />
+              </div>
+
+              <div className="grid grid-cols-[1fr_120px] gap-3">
+                <Field label={t('inventory.supplier')}>
+                  {(id) => (
+                    <Select
+                      id={id}
+                      value={chosenSupplier ?? ''}
+                      onChange={(e) => setSupplierId(e.target.value || null)}
+                    >
+                      <option value="">{t('inventory.noSupplier')}</option>
+                      {(suppliers.data ?? []).map((s) => (
+                        <option key={s.id} value={s.id}>
+                          {s.favorite ? `★ ${s.name}` : s.name}
+                        </option>
+                      ))}
+                    </Select>
+                  )}
+                </Field>
+                <Field label={t('inventory.price')}>
+                  {(id) => (
+                    <Input
+                      id={id}
+                      inputMode="decimal"
+                      suffix="€"
+                      value={price}
+                      invalid={!priceOk}
+                      onChange={(e) => setPrice(e.target.value)}
+                    />
+                  )}
+                </Field>
               </div>
 
               <Field label={t('inventory.lot')}>

@@ -1,5 +1,6 @@
 import {
   BellRing,
+  CalendarDays,
   CalendarRange,
   Calculator,
   KeyRound,
@@ -7,9 +8,11 @@ import {
   Download,
   FlaskConical,
   Package,
+  Pill,
   Settings,
   Share2,
   Sparkles,
+  Store,
   Target,
   TrendingUp,
 } from 'lucide-react'
@@ -39,9 +42,12 @@ import {
 
 const ICON = 'size-[20px]'
 const ICONS: Record<MenuId, ReactNode> = {
+  day: <CalendarDays className={ICON} strokeWidth={1.75} />,
   protocols: <FlaskConical className={ICON} strokeWidth={1.75} />,
   cycles: <CalendarRange className={ICON} strokeWidth={1.75} />,
   inventory: <Package className={ICON} strokeWidth={1.75} />,
+  supplements: <Pill className={ICON} strokeWidth={1.75} />,
+  suppliers: <Store className={ICON} strokeWidth={1.75} />,
   calculator: <Calculator className={ICON} strokeWidth={1.75} />,
   simulator: <Sparkles className={ICON} strokeWidth={1.75} />,
   sites: <Target className={ICON} strokeWidth={1.75} />,

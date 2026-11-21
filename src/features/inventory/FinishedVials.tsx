@@ -3,22 +3,27 @@ import { Archive, ArchiveRestore, ChevronDown } from 'lucide-react'
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Vial } from '@/components/ui/primitives'
-import type { InventoryRow } from '@/data/database.types'
+import type { DoseRow, InventoryRow } from '@/data/database.types'
 import { useLocale } from '@/lib/useLocale'
 import { fmtMg } from './vialFormat'
+import { vialYield } from './vialEnd'
 import { vialLook } from './vials'
 
 /**
  * Vials that are done with: empty ones still to be archived, and archived ones, which
- * can be restored. Collapsed: it is history, not the day-to-day.
+ * can be restored. A vial closed with «Se acabó» says how it ended and what it gave against
+ * its label. Collapsed: it is history, not the day-to-day.
  */
 export function FinishedVials({
   vials,
+  doses,
   readOnly,
   onArchive,
   onRestore,
 }: {
   vials: readonly InventoryRow[]
+  /** To say what each closed vial gave. */
+  doses: readonly DoseRow[]
   readOnly: boolean
   onArchive: (vial: InventoryRow) => void
   onRestore: (vial: InventoryRow) => void
@@ -49,9 +54,19 @@ export function FinishedVials({
               <Vial {...vialLook(v)} size={38} className="opacity-60" />
               <span className="min-w-0 flex-1">
                 <span className="block text-[14px] font-semibold leading-snug">{v.label}</span>
-                <span className="readout block text-[11.5px] leading-snug text-muted">
-                  {v.archived ? t('inventory.archived') : t('inventory.statusFinished')} ·{' '}
-                  {fmtMg(Number(v.remaining_mg), locale)}
+                <span
+                  className={clsx(
+                    'readout block text-[11.5px] leading-snug',
+                    v.finish_reason === 'early' ? 'text-warn' : 'text-muted',
+                  )}
+                >
+                  {v.finish_reason
+                    ? t('vialEnd.closed', {
+                        reason: t(`vialEnd.reason.${v.finish_reason}`),
+                        drawn: fmtMg(vialYield(v, doses).drawnMg, locale),
+                        total: fmtMg(Number(v.total_mg), locale),
+                      })
+                    : `${v.archived ? t('inventory.archived') : t('inventory.statusFinished')} · ${fmtMg(Number(v.remaining_mg), locale)}`}
                 </span>
               </span>
               {!readOnly &&

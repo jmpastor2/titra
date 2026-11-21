@@ -8,8 +8,14 @@ import { Card } from '@/components/ui/Card'
 import { EmptyState, SectionTitle, Skeleton, SubstanceDot } from '@/components/ui/primitives'
 import { useToast } from '@/components/ui/Toast'
 import { compoundColor } from '@/content/substanceColor'
-import type { InventoryRow } from '@/data/database.types'
-import { useArchiveInventory, useInventory, useSaveInventory } from '@/data/hooks'
+import type { FinishReason, InventoryRow } from '@/data/database.types'
+import {
+  useArchiveInventory,
+  useDoses,
+  useInventory,
+  useSaveInventory,
+  useUpdateInventory,
+} from '@/data/hooks'
 import { useNow } from '@/lib/useNow'
 import { AlertsPanel } from './AlertsPanel'
 import { BLEND_PRESETS, type BlendPreset } from './blendPresets'
@@ -21,6 +27,8 @@ import { stockKpis } from './stockKpis'
 import { useReconstituteSheet } from './useReconstituteSheet'
 import { useStock } from './useStock'
 import { VialCard } from './VialCard'
+import { finishPatch, reopenPatch } from './vialEnd'
+import { VialEndSheet } from './VialEndSheet'
 import { latestVialOf, unopenedCopy, vialState, type RestockLine } from './vials'
 
 /** What to open the add sheet with: a common vial, or just a substance. */
@@ -40,6 +48,9 @@ export function InventoryPage() {
   const everything = useInventory(patientId, true)
   const save = useSaveInventory(patientId)
   const archive = useArchiveInventory(patientId)
+  const update = useUpdateInventory(patientId)
+  const doses = useDoses(patientId)
+  const [ending, setEnding] = useState<InventoryRow | null>(null)
   const [editing, setEditing] = useState<InventoryRow | null>(null)
   const [adding, setAdding] = useState<AddRequest | null>(null)
   const reconstitution = useReconstituteSheet(now)
@@ -85,6 +96,25 @@ export function InventoryPage() {
             }),
             'info',
           ),
+        onError: () => toast(t('common.error'), 'error'),
+      },
+    )
+  }
+
+  // «Se acabó»: close the vial with how it ended, and offer to put it back as it was.
+  function finish(vial: InventoryRow, reason: FinishReason) {
+    update.mutate(
+      { id: vial.id, patch: finishPatch(reason, now) },
+      {
+        onSuccess: () => {
+          setEnding(null)
+          toast(t('vialEnd.done', { label: vial.label }), 'info', {
+            action: {
+              label: t('doses.undo'),
+              onAction: () => update.mutate({ id: vial.id, patch: reopenPatch(vial) }),
+            },
+          })
+        },
         onError: () => toast(t('common.error'), 'error'),
       },
     )
@@ -192,6 +222,7 @@ export function InventoryPage() {
                         onReconstitute={() => reconstitution.reconstitute(item)}
                         onAddSame={() => void addSame(item)}
                         onArchive={() => setArchived(item, true)}
+                        onFinish={() => setEnding(item)}
                       />
                     ))}
                   </div>
@@ -201,11 +232,22 @@ export function InventoryPage() {
 
           <FinishedVials
             vials={groups.finished}
+            doses={doses.data ?? []}
             readOnly={readOnly}
             onArchive={(v) => setArchived(v, true)}
             onRestore={(v) => setArchived(v, false)}
           />
         </>
+      )}
+
+      {ending && (
+        <VialEndSheet
+          vial={ending}
+          doses={doses.data ?? []}
+          saving={update.isPending}
+          onClose={() => setEnding(null)}
+          onConfirm={(reason) => finish(ending, reason)}
+        />
       )}
 
       <InventorySheet

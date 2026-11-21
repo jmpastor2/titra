@@ -52,14 +52,20 @@ afterEach(() => {
 describe('MorePage', () => {
   it('groups the menu and links every row once', async () => {
     visit()
-    for (const title of ['Mi pauta', 'Herramientas', 'Salud', 'App']) {
+    for (const title of ['Mi pauta', 'Stock', 'Herramientas', 'Salud', 'App']) {
       expect(screen.getByRole('region', { name: title })).toBeInTheDocument()
     }
     const plan = within(screen.getByRole('region', { name: 'Mi pauta' }))
     expect(plan.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
+      '/day',
       '/protocols',
       '/cycles',
+      '/supplements',
+    ])
+    const stock = within(screen.getByRole('region', { name: 'Stock' }))
+    expect(stock.getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual([
       '/inventory',
+      '/suppliers',
     ])
     const hrefs = screen.getAllByRole('link').map((a) => a.getAttribute('href'))
     expect(new Set(hrefs).size).toBe(hrefs.length)

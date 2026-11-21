@@ -315,6 +315,9 @@ export function unopenedCopy(item: InventoryRow): NewVial {
     expires_at: null,
     lot: null,
     storage_notes: null,
+    // Another one like it usually comes from the same place, at the same price.
+    supplier_id: item.supplier_id,
+    price: item.price,
   }
 }
 

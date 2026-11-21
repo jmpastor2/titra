@@ -34,6 +34,12 @@ const CyclesPage = named(() => import('@/features/cycles/CyclesPage'), 'CyclesPa
 const InventoryPage = named(() => import('@/features/inventory/InventoryPage'), 'InventoryPage')
 const CalculatorPage = named(() => import('@/features/calculator/CalculatorPage'), 'CalculatorPage')
 const SitesPage = named(() => import('@/features/sites/SitesPage'), 'SitesPage')
+const DayPage = named(() => import('@/features/day/DayPage'), 'DayPage')
+const SupplementsPage = named(
+  () => import('@/features/supplements/SupplementsPage'),
+  'SupplementsPage',
+)
+const SuppliersPage = named(() => import('@/features/suppliers/SuppliersPage'), 'SuppliersPage')
 const SimulatorPage = named(() => import('@/features/simulator/SimulatorPage'), 'SimulatorPage')
 const SettingsPage = named(() => import('@/features/settings/SettingsPage'), 'SettingsPage')
 const RemindersPage = named(() => import('@/features/reminders/RemindersPage'), 'RemindersPage')
@@ -77,6 +83,9 @@ export const router = createHashRouter([
       { path: 'inventory', element: page(<InventoryPage />) },
       { path: 'calculator', element: page(<CalculatorPage />) },
       { path: 'sites', element: page(<SitesPage />) },
+      { path: 'day', element: page(<DayPage />) },
+      { path: 'supplements', element: page(<SupplementsPage />) },
+      { path: 'suppliers', element: page(<SuppliersPage />) },
       { path: 'simulator', element: page(<SimulatorPage />) },
       { path: 'settings', element: page(<SettingsPage />) },
       { path: 'reminders', element: page(<RemindersPage />) },

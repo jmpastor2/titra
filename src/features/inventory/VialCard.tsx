@@ -30,6 +30,8 @@ interface Props {
   onReconstitute: () => void
   onAddSame: () => void
   onArchive: () => void
+  /** «Se acabó»: close a vial in use and say how it ended. */
+  onFinish?: () => void
 }
 
 /**
@@ -48,6 +50,7 @@ export function VialCard({
   onReconstitute,
   onAddSame,
   onArchive,
+  onFinish,
 }: Props) {
   const { t } = useTranslation()
   const { locale } = useLocale()
@@ -185,6 +188,7 @@ export function VialCard({
           onReconstitute={onReconstitute}
           onAddSame={onAddSame}
           onArchive={onArchive}
+          onFinish={onFinish}
         />
       )}
     </Card>

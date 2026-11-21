@@ -2,9 +2,12 @@ import type { StockAlert } from '@/features/inventory/alerts'
 
 /** Every row of the menu, by what it opens. */
 export type MenuId =
+  | 'day'
   | 'protocols'
   | 'cycles'
   | 'inventory'
+  | 'supplements'
+  | 'suppliers'
   | 'calculator'
   | 'simulator'
   | 'sites'
@@ -23,7 +26,8 @@ export interface MenuGroup {
 
 /** The menu as the person reads it: what is theirs, the tools, their health data, the app. */
 export const MENU_GROUPS: readonly MenuGroup[] = [
-  { title: 'more.groups.plan', items: ['protocols', 'cycles', 'inventory'] },
+  { title: 'more.groups.plan', items: ['day', 'protocols', 'cycles', 'supplements'] },
+  { title: 'more.groups.stock', items: ['inventory', 'suppliers'] },
   { title: 'more.groups.tools', items: ['calculator', 'simulator', 'sites', 'outlook'] },
   { title: 'more.groups.health', items: ['reminders', 'share', 'export'] },
   { title: 'more.groups.app', items: ['settings', 'access'] },
@@ -33,9 +37,12 @@ export const MENU_GROUPS: readonly MenuGroup[] = [
 export const ADMIN_ONLY: ReadonlySet<MenuId> = new Set<MenuId>(['access'])
 
 export const MENU_ROUTES: Readonly<Record<MenuId, string>> = {
+  day: '/day',
   protocols: '/protocols',
   cycles: '/cycles',
   inventory: '/inventory',
+  supplements: '/supplements',
+  suppliers: '/suppliers',
   calculator: '/calculator',
   simulator: '/simulator',
   sites: '/sites',

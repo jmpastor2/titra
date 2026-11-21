@@ -1,11 +1,12 @@
-import { Archive, CopyPlus, FlaskConical } from 'lucide-react'
+import { Archive, CopyPlus, FlaskConical, PackageX } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 
 /**
  * What to do with a vial: reconstitute it when it is powder (its one real next step, a soft
- * button), then add another like it or archive it, as quiet text buttons at the foot.
+ * button), then add another like it and close it, as quiet text buttons at the foot. A vial
+ * with water is closed with «Se acabó» (how it ended matters); a powder one is just archived.
  */
 export function VialActions({
   label,
@@ -13,6 +14,7 @@ export function VialActions({
   onReconstitute,
   onAddSame,
   onArchive,
+  onFinish,
 }: {
   /** The vial's label, so each button says which vial it is for. */
   label: string
@@ -20,6 +22,8 @@ export function VialActions({
   onReconstitute: () => void
   onAddSame: () => void
   onArchive: () => void
+  /** «Se acabó»: present for vials already in use. */
+  onFinish?: () => void
 }) {
   const { t } = useTranslation()
   return (
@@ -43,12 +47,21 @@ export function VialActions({
           ariaLabel={t('inventory.addSameAria', { label })}
           onClick={onAddSame}
         />
-        <Action
-          icon={<Archive className="size-4" aria-hidden />}
-          label={t('inventory.archive')}
-          ariaLabel={t('inventory.archiveAria', { label })}
-          onClick={onArchive}
-        />
+        {onFinish && !powder ? (
+          <Action
+            icon={<PackageX className="size-4" aria-hidden />}
+            label={t('vialEnd.action')}
+            ariaLabel={t('vialEnd.actionAria', { label })}
+            onClick={onFinish}
+          />
+        ) : (
+          <Action
+            icon={<Archive className="size-4" aria-hidden />}
+            label={t('inventory.archive')}
+            ariaLabel={t('inventory.archiveAria', { label })}
+            onClick={onArchive}
+          />
+        )}
       </div>
     </>
   )

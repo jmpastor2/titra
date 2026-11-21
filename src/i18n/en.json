@@ -672,7 +672,10 @@
       "tablet": "Add tablets"
     },
     "blendRemove": "Remove {{name}}",
-    "blendTogether": "They go in the same syringe, in one draw."
+    "blendTogether": "They go in the same syringe, in one draw.",
+    "supplier": "Supplier",
+    "noSupplier": "No supplier",
+    "price": "Price"
   },
   "calculator": {
     "title": "Reconstitution calculator",
@@ -1028,7 +1031,8 @@
       "plan": "My plan",
       "tools": "Tools",
       "health": "Health",
-      "app": "App"
+      "app": "App",
+      "stock": "Stock"
     },
     "items": {
       "protocols": "Protocols",
@@ -1042,7 +1046,10 @@
       "share": "Share",
       "export": "Export",
       "settings": "Settings",
-      "access": "Access"
+      "access": "Access",
+      "day": "My day",
+      "supplements": "Supplements",
+      "suppliers": "Suppliers"
     },
     "hints": {
       "protocols": "Substances, doses and days",
@@ -1056,7 +1063,10 @@
       "share": "Show your log to your doctor",
       "export": "CSV and backup",
       "settings": "Profile, theme and language",
-      "access": "Who can use Titra"
+      "access": "Who can use Titra",
+      "day": "What you took, what is left and tomorrow",
+      "supplements": "Vitamins, minerals and the rest",
+      "suppliers": "Your places, your favourite and which pays off"
     },
     "badge": {
       "active_one": "{{count}} active",
@@ -2331,5 +2341,156 @@
     "ariaSmooth": "Includes the trend line.",
     "empty": "No readings in this range",
     "target": "Target"
+  },
+  "vialEnd": {
+    "action": "Ran out",
+    "actionAria": "{{label}} ran out",
+    "title": "The vial ran out",
+    "confirm": "Close the vial",
+    "gave_one": "Gave {{drawn}} of {{total}} in {{count}} dose",
+    "gave_other": "Gave {{drawn}} of {{total}} in {{count}} doses",
+    "how": "How did it end?",
+    "reason": {
+      "early": "Ran out early",
+      "used_up": "Used up as planned",
+      "expired": "Expired",
+      "lost": "Lost or broken"
+    },
+    "reasonHint": {
+      "early": "The count said there was more and nothing comes out",
+      "used_up": "It gave the doses it should",
+      "expired": "Past its date or its 28 days with water",
+      "lost": "Dropped, contaminated or missing"
+    },
+    "short_one": "{{mg}} missing: {{count}} dose of {{dose}}.",
+    "short_other": "{{mg}} missing: about {{count}} doses of {{dose}}.",
+    "shortNone": "The logged doses do not explain the gap.",
+    "why": "It is usually the syringe's dead space, bubbles or reading a little over. It happens to almost everyone.",
+    "done": "{{label}} closed",
+    "closed": "{{reason}} · gave {{drawn}} of {{total}}"
+  },
+  "day": {
+    "title": "My day",
+    "today": "Today",
+    "backToToday": "Today",
+    "week": "Week",
+    "prevWeek": "Previous week",
+    "nextWeek": "Next week",
+    "stripAria": "{{taken}} of {{total}} takes",
+    "seeWeek": "Open",
+    "planned": "Planned",
+    "soFar": "So far",
+    "done": "Taken",
+    "takesPlanned_one": "{{count}} take planned",
+    "takesPlanned_other": "{{count}} takes planned",
+    "left_one": "{{count}} left",
+    "left_other": "{{count}} left",
+    "missed_one": "{{count}} missed",
+    "missed_other": "{{count}} missed",
+    "allDone": "All done",
+    "part": {
+      "smallHours": "Small hours",
+      "morning": "Morning",
+      "afternoon": "Afternoon",
+      "evening": "Evening",
+      "night": "After midnight"
+    },
+    "status": {
+      "taken": "Done",
+      "due": "Due",
+      "upcoming": "Later",
+      "missed": "Missed"
+    },
+    "extra": "off schedule",
+    "markAria": "Mark {{name}} as taken",
+    "unmarkAria": "Unmark {{name}}",
+    "logAria": "Log {{name}}",
+    "empty": "Your day starts here",
+    "emptyHint": "Create a protocol or add your supplements and every take of the day shows up here.",
+    "emptyDay": "Nothing planned this day",
+    "emptyDayHint": "No protocol or supplement is due this day.",
+    "manageSupplements": "Manage supplements",
+    "addSupplements": "Add supplements"
+  },
+  "supplements": {
+    "eyebrow": "Besides peptides",
+    "title": "Supplements",
+    "add": "Add supplement",
+    "edit": "Edit supplement",
+    "name": "Name",
+    "namePlaceholder": "Vitamin D3, magnesium…",
+    "type": "Type",
+    "kind": {
+      "vitamin": "Vitamin",
+      "mineral": "Mineral",
+      "omega": "Omega",
+      "amino": "Amino acid",
+      "herbal": "Herbal",
+      "other": "Other"
+    },
+    "amount": "Amount per take",
+    "unit": "Unit",
+    "unitShort": {
+      "mg": "mg",
+      "mcg": "mcg",
+      "g": "g",
+      "UI": "IU",
+      "caps": "caps",
+      "ml": "ml"
+    },
+    "times": "Times",
+    "time": "Time",
+    "addTime": "Another time",
+    "days": "Days",
+    "everyDay": "Every day",
+    "someDays": "Only the days ticked",
+    "notesPlaceholder": "With food, apart from iron…",
+    "active": "I am taking it",
+    "activeHint": "Paused, it leaves My day but keeps its history.",
+    "delete": "Delete supplement",
+    "saved": "{{name}} saved",
+    "deleted": "{{name}} deleted",
+    "empty": "No supplements yet",
+    "emptyHint": "Add what you take every day and tick it off in My day.",
+    "sectionActive": "Taking",
+    "sectionPaused": "Paused",
+    "suggestions": "The usual ones",
+    "disclaimer": "Only the name and unit are filled in: the amount is the one on your label or from your doctor.",
+    "toDay": "Tick today's takes",
+    "constancyAria": "{{taken}} of {{planned}} takes in the last 2 weeks"
+  },
+  "suppliers": {
+    "eyebrow": "Where you buy",
+    "title": "Suppliers",
+    "add": "Add supplier",
+    "edit": "Edit supplier",
+    "editAria": "Edit {{name}}",
+    "name": "Name",
+    "url": "Link",
+    "urlHint": "Your website, chat or shop. Only you see it.",
+    "urlInvalid": "That does not look like a web address",
+    "notesPlaceholder": "Discount code, shipping, who to write to…",
+    "delete": "Delete supplier",
+    "saved": "{{name}} saved",
+    "deleted": "{{name}} deleted",
+    "empty": "No suppliers yet",
+    "emptyHint": "Save your places with their link and pick a favourite. When you add a vial you can say where it came from and what it cost, and see here which pays off.",
+    "yours_one": "Your supplier",
+    "yours_other": "Your {{count}} suppliers",
+    "favorite": "Favourite",
+    "favoriteAria": "Mark {{name}} as favourite",
+    "favorited": "{{name}} is your favourite",
+    "unfavorited": "No favourite",
+    "vials": "Vials",
+    "perMg": "€ per mg",
+    "perMgAria": "{{value}} per mg",
+    "yield": "Yield",
+    "earlyCount_one": "{{early}} of {{count}} vial ran out early",
+    "earlyCount_other": "{{early}} of {{count}} vials ran out early",
+    "spent": "{{value}} spent",
+    "compare": "Compare",
+    "gives": "gives {{pct}} %",
+    "compareHint": "From your vials: the price per mg and how much of the label reached the syringe. Close each vial with «Ran out» so the comparison is reliable.",
+    "howTo": "To compare, pick the supplier and price when you add a vial, and close it with «Ran out» when it ends."
   }
 }

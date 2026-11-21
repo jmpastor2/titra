@@ -157,6 +157,10 @@ export const CJC_VIAL: InventoryRow = {
   lot: null,
   storage_notes: null,
   archived: false,
+  supplier_id: null,
+  price: null,
+  finished_at: null,
+  finish_reason: null,
   created_at: STAMP,
   updated_at: STAMP,
 }
@@ -178,6 +182,10 @@ export const RETA_VIAL: InventoryRow = {
   lot: null,
   storage_notes: null,
   archived: false,
+  supplier_id: null,
+  price: null,
+  finished_at: null,
+  finish_reason: null,
   created_at: STAMP,
   updated_at: STAMP,
 }

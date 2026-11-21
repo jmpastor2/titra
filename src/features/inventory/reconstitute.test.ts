@@ -31,6 +31,10 @@ const mots: InventoryRow = {
   lot: null,
   storage_notes: null,
   archived: false,
+  supplier_id: null,
+  price: null,
+  finished_at: null,
+  finish_reason: null,
   created_at: '',
   updated_at: '',
 }

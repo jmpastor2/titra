@@ -109,3 +109,12 @@ export function toTimeInputValue(date: Date): string {
 export function fromDateTimeInputs(date: string, time: string): Date {
   return new Date(`${date}T${time || '09:00'}:00`)
 }
+
+/** An amount of money, in euros (the app's audience); «3,50 €». */
+export function fmtMoney(value: number, locale: Locale, maxFractionDigits = 2): string {
+  return new Intl.NumberFormat(locale === 'es' ? 'es-ES' : 'en-GB', {
+    style: 'currency',
+    currency: 'EUR',
+    maximumFractionDigits: maxFractionDigits,
+  }).format(value)
+}

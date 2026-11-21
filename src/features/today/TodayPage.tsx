@@ -5,14 +5,12 @@ import { usePatientScope } from '@/app/scope'
 import { SectionTitle, Skeleton } from '@/components/ui/primitives'
 import type { InventoryRow } from '@/data/database.types'
 import { useInventory } from '@/data/hooks'
-import { planDraw } from '@/domain/dosing/draw'
-import type { StackComponent } from '@/domain/types'
 import { CycleDecisions } from '@/features/cycle/CycleDecisions'
+import { DayCard } from '@/features/day/DayCard'
 import { LogDoseSheet } from '@/features/doses/LogDoseSheet'
 import { useExposure } from '@/features/exposure/useExposure'
 import { needsFasting } from '@/features/fasting/fasting'
 import { useStock } from '@/features/inventory/useStock'
-import { activeVial, concentrationFor, drawPartFor, remainingOf } from '@/features/inventory/vials'
 import { FastingSheet } from '@/features/quicklog/FastingSheet'
 import { QuickLog } from '@/features/quicklog/QuickLog'
 import { FAST_WINDOW_H, type TileId } from '@/features/quicklog/tiles'
@@ -21,6 +19,7 @@ import { useReminderPrefs } from '@/features/reminders/useReminders'
 import { useLocale } from '@/lib/useLocale'
 import { useNow } from '@/lib/useNow'
 import { buildToday, focusItem, longDate } from './agenda'
+import { dosesLeftInVial, drawPlan, unitsToDraw } from './draw'
 import { FastingLine } from './FastingLine'
 import { KpiGrid } from './KpiGrid'
 import { LevelsCard, LevelsCardSkeleton } from './LevelsCard'
@@ -173,6 +172,8 @@ export function TodayPage({ embedded = false }: { embedded?: boolean }) {
         />
       )}
 
+      {!exposure.isPending && <DayCard now={now} readOnly={readOnly} />}
+
       {hasProtocols && !exposure.isPending && (
         <KpiGrid kpis={kpis} vials={vials} now={now} linked={!readOnly} />
       )}
@@ -232,21 +233,3 @@ export function TodayPage({ embedded = false }: { embedded?: boolean }) {
 }
 
 const NO_VIALS: readonly InventoryRow[] = []
-
-/** How an administration is drawn up, when every compound has a reconstituted vial. */
-function drawPlan(doses: readonly StackComponent[], vials: readonly InventoryRow[]) {
-  const plan = planDraw(doses.map((d) => drawPartFor(vials, d.compoundId, d.doseMg)))
-  return plan && plan.unknown.length === 0 ? plan : null
-}
-
-/** Doses like this one left in the reconstituted vial it comes from (the lead compound's). */
-function dosesLeftInVial(doses: readonly StackComponent[], vials: readonly InventoryRow[]) {
-  const lead = doses[0]
-  if (!lead || !(lead.doseMg > 0)) return null
-  const vial = activeVial(vials, lead.compoundId, lead.doseMg)
-  if (!vial || !concentrationFor(vial, lead.compoundId)) return null
-  return Math.floor(remainingOf(vial, lead.compoundId) / lead.doseMg + 1e-6)
-}
-
-const unitsToDraw = (doses: readonly StackComponent[], vials: readonly InventoryRow[]) =>
-  drawPlan(doses, vials)?.totalUnits ?? null

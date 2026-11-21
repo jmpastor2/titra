@@ -125,8 +125,61 @@ export type InventoryRow = {
   lot: string | null
   storage_notes: string | null
   archived: boolean
+  /** Where it was bought (migration 8). */
+  supplier_id: string | null
+  /** What it cost, in the person's currency. */
+  price: number | null
+  /** When it ended and how; null while it is still in use or in reserve. */
+  finished_at: string | null
+  finish_reason: FinishReason | null
   created_at: string
   updated_at: string
+}
+
+/** How a vial ended: as the count said, before it (the usual surprise), past its date, or lost. */
+export type FinishReason = 'used_up' | 'early' | 'expired' | 'lost'
+
+/** A place the person buys from. Theirs alone: the app never suggests any. */
+export type SupplierRow = {
+  id: string
+  patient_id: string
+  name: string
+  url: string | null
+  notes: string | null
+  favorite: boolean
+  created_at: string
+  updated_at: string
+}
+
+export type SupplementKind = 'vitamin' | 'mineral' | 'omega' | 'amino' | 'herbal' | 'other'
+export type SupplementUnit = 'mg' | 'mcg' | 'g' | 'UI' | 'caps' | 'ml'
+
+/** Something taken by mouth on a schedule: vitamin D, magnesium, iron… */
+export type SupplementRow = {
+  id: string
+  patient_id: string
+  name: string
+  kind: SupplementKind
+  amount: number | null
+  unit: SupplementUnit
+  /** "HH:MM", one per daily take. */
+  times: string[]
+  /** ISO weekdays (1 = Monday … 7 = Sunday); empty = every day. */
+  weekdays: number[]
+  active: boolean
+  notes: string | null
+  created_at: string
+  updated_at: string
+}
+
+export type SupplementLogRow = {
+  id: string
+  patient_id: string
+  supplement_id: string
+  /** The planned take it covers (day + schedule time); null when off schedule. */
+  planned_at: string | null
+  taken_at: string
+  created_at: string
 }
 
 export type DoseRow = {
@@ -336,9 +389,31 @@ export type Database = {
         | 'lot'
         | 'storage_notes'
         | 'archived'
+        | 'supplier_id'
+        | 'price'
+        | 'finished_at'
+        | 'finish_reason'
         | 'created_at'
         | 'updated_at'
       >
+      suppliers: Table<
+        SupplierRow,
+        'id' | 'url' | 'notes' | 'favorite' | 'created_at' | 'updated_at'
+      >
+      supplements: Table<
+        SupplementRow,
+        | 'id'
+        | 'kind'
+        | 'amount'
+        | 'unit'
+        | 'times'
+        | 'weekdays'
+        | 'active'
+        | 'notes'
+        | 'created_at'
+        | 'updated_at'
+      >
+      supplement_logs: Table<SupplementLogRow, 'id' | 'planned_at' | 'taken_at' | 'created_at'>
       doses: Table<
         DoseRow,
         | 'id'
