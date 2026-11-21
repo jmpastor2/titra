@@ -2418,7 +2418,7 @@
     "add": "Add supplement",
     "edit": "Edit supplement",
     "name": "Name",
-    "namePlaceholder": "Vitamin D3, magnesium…",
+    "namePlaceholder": "Protein, creatine, vitamin D…",
     "type": "Type",
     "kind": {
       "vitamin": "Vitamin",
@@ -2426,7 +2426,8 @@
       "omega": "Omega",
       "amino": "Amino acid",
       "herbal": "Herbal",
-      "other": "Other"
+      "other": "Other",
+      "sport": "Gym"
     },
     "amount": "Amount per take",
     "unit": "Unit",
@@ -2451,13 +2452,15 @@
     "saved": "{{name}} saved",
     "deleted": "{{name}} deleted",
     "empty": "No supplements yet",
-    "emptyHint": "Add what you take every day and tick it off in My day.",
+    "emptyHint": "Add your protein, creatine or vitamins and tick them off every day in My day.",
     "sectionActive": "Taking",
     "sectionPaused": "Paused",
     "suggestions": "The usual ones",
-    "disclaimer": "Only the name and unit are filled in: the amount is the one on your label or from your doctor.",
+    "disclaimer": "Only the name and unit are filled in (grams for gym supplements): the amount is the one on your tub or the one you were told.",
     "toDay": "Tick today's takes",
-    "constancyAria": "{{taken}} of {{planned}} takes in the last 2 weeks"
+    "constancyAria": "{{taken}} of {{planned}} takes in the last 2 weeks",
+    "suggestionsGym": "Gym",
+    "suggestionsHealth": "Vitamins and minerals"
   },
   "suppliers": {
     "eyebrow": "Where you buy",

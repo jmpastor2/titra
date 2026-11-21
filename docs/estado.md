@@ -91,7 +91,8 @@ Publicado en https://jmpastor2.github.io/titra/ (GitHub Pages, despliegue por Ac
     `?d=AAAA-MM-DD`). Tarjeta en Hoy con el progreso y los suplementos pendientes para marcar. El tiro de después de
     medianoche sale solo en su noche (`dayEntries`).
   - **Suplementos** (`/supplements`): tablas `supplements` y `supplement_logs` (marcado sin conexión con `mk`),
-    horas y días ISO, constancia de 14 días; sugerencias sin cantidades.
+    horas y días ISO, constancia de 14 días; tipo «Gimnasio» (proteína, creatina… en gramos) primero; sugerencias
+    sin cantidades.
   - **Proveedores** (`/suppliers`): tabla `suppliers` (uno favorito por persona), enlace propio y notas; cada vial
     lleva proveedor y precio, y «Comparar» saca €/mg y cuánto de la etiqueta dio cada vial (`suppliers/compare.ts`).
   - **«Se acabó»** en los viales en uso (`inventory/VialEndSheet.tsx`, `vialEnd.ts`): cómo terminó (antes de tiempo,

@@ -151,7 +151,8 @@ export type SupplierRow = {
   updated_at: string
 }
 
-export type SupplementKind = 'vitamin' | 'mineral' | 'omega' | 'amino' | 'herbal' | 'other'
+export type SupplementKind =
+  'sport' | 'vitamin' | 'mineral' | 'omega' | 'amino' | 'herbal' | 'other'
 export type SupplementUnit = 'mg' | 'mcg' | 'g' | 'UI' | 'caps' | 'ml'
 
 /** Something taken by mouth on a schedule: vitamin D, magnesium, iron… */

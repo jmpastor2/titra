@@ -264,7 +264,15 @@ export function buildStore(now: Date = new Date(), options: LabOptions = {}): St
     times: ['09:00', '22:00'],
   })
   const iron = supplement({ name: 'Hierro', kind: 'mineral', amount: 18, weekdays: [1, 3, 5] })
-  store.supplements = [vitD, mag, iron]
+  const whey = supplement({
+    name: 'Proteína whey',
+    kind: 'sport',
+    amount: 30,
+    unit: 'g',
+    times: ['18:30'],
+  })
+  const creatine = supplement({ name: 'Creatina', kind: 'sport', amount: 5, unit: 'g' })
+  store.supplements = [whey, creatine, vitD, mag, iron]
   const morning = new Date(`${day(now)}T09:00`)
   if (morning < now)
     store.supplement_logs = [

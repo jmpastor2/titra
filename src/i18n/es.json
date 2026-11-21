@@ -2418,7 +2418,7 @@
     "add": "Añadir suplemento",
     "edit": "Editar suplemento",
     "name": "Nombre",
-    "namePlaceholder": "Vitamina D3, magnesio…",
+    "namePlaceholder": "Proteína, creatina, vitamina D…",
     "type": "Tipo",
     "kind": {
       "vitamin": "Vitamina",
@@ -2426,7 +2426,8 @@
       "omega": "Omega",
       "amino": "Aminoácido",
       "herbal": "Planta",
-      "other": "Otro"
+      "other": "Otro",
+      "sport": "Gimnasio"
     },
     "amount": "Cantidad por toma",
     "unit": "Unidad",
@@ -2451,13 +2452,15 @@
     "saved": "{{name}} guardado",
     "deleted": "{{name}} borrado",
     "empty": "Sin suplementos todavía",
-    "emptyHint": "Añade lo que tomes a diario y márcalo cada día en Mi día.",
+    "emptyHint": "Añade tu proteína, tu creatina o tus vitaminas y márcalos cada día en Mi día.",
     "sectionActive": "Tomando",
     "sectionPaused": "En pausa",
     "suggestions": "Los más habituales",
-    "disclaimer": "Solo guarda el nombre y la unidad: la cantidad es la de tu etiqueta o la que te haya indicado tu médico.",
+    "disclaimer": "Solo se rellena el nombre y la unidad (en gramos lo del gimnasio): la cantidad es la de tu bote o la que te hayan indicado.",
     "toDay": "Marcar las tomas de hoy",
-    "constancyAria": "{{taken}} de {{planned}} tomas en las últimas 2 semanas"
+    "constancyAria": "{{taken}} de {{planned}} tomas en las últimas 2 semanas",
+    "suggestionsGym": "Gimnasio",
+    "suggestionsHealth": "Vitaminas y minerales"
   },
   "suppliers": {
     "eyebrow": "Dónde compras",

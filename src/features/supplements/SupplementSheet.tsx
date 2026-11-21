@@ -12,7 +12,7 @@ import type { SupplementKind, SupplementRow, SupplementUnit } from '@/data/datab
 import { useDeleteSupplement, useSaveSupplement } from '@/data/hooks'
 import { useLocale } from '@/lib/useLocale'
 import { ChoicePills } from '@/features/inventory/ChoicePills'
-import { SUPPLEMENT_KINDS, SUPPLEMENT_UNITS, type SupplementPreset } from './presets'
+import { KIND_UNIT, SUPPLEMENT_KINDS, SUPPLEMENT_UNITS, type SupplementPreset } from './presets'
 
 /** ISO weekdays, Monday first. */
 const WEEK = [1, 2, 3, 4, 5, 6, 7] as const
@@ -31,9 +31,9 @@ interface Draft {
 
 const draftOf = (s: SupplementRow | null, preset?: SupplementPreset): Draft => ({
   name: s?.name ?? preset?.name ?? '',
-  kind: s?.kind ?? preset?.kind ?? 'vitamin',
+  kind: s?.kind ?? preset?.kind ?? 'sport',
   amount: s?.amount != null ? String(s.amount) : '',
-  unit: s?.unit ?? preset?.unit ?? 'mg',
+  unit: s?.unit ?? preset?.unit ?? 'g',
   times: s?.times.length ? [...s.times] : ['09:00'],
   weekdays: s ? [...s.weekdays] : [],
   active: s?.active ?? true,
@@ -136,7 +136,8 @@ export function SupplementSheet({
           <ChoicePills
             label={t('supplements.type')}
             value={d.kind}
-            onChange={(kind) => set({ kind })}
+            // A new kind suggests its usual unit until an amount has been typed.
+            onChange={(kind) => set(d.amount.trim() ? { kind } : { kind, unit: KIND_UNIT[kind] })}
             options={SUPPLEMENT_KINDS.map((k) => ({ value: k, label: t(`supplements.kind.${k}`) }))}
           />
         </div>

@@ -130,23 +130,39 @@ export function SupplementsPage() {
 
       {!readOnly && suggestions.length > 0 && (
         <section className="mt-2">
-          <SectionTitle>{t('supplements.suggestions')}</SectionTitle>
-          <div className="flex flex-wrap gap-2">
-            {suggestions.map((p) => (
-              <button
-                key={p.name}
-                type="button"
-                onClick={() => setEditing({ supplement: null, preset: p })}
-                className="flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-panel-2 px-3.5 text-[13.5px] font-medium outline-none transition hover:border-line-strong active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-signal/60"
-              >
-                <Plus className="size-3.5 text-muted" aria-hidden />
-                {p.name}
-              </button>
-            ))}
-          </div>
-          <p className="mt-3 px-1 text-[12px] leading-snug text-muted">
-            {t('supplements.disclaimer')}
-          </p>
+          {[
+            {
+              key: 'gym',
+              title: t('supplements.suggestionsGym'),
+              rows: suggestions.filter((p) => p.kind === 'sport'),
+            },
+            {
+              key: 'health',
+              title: t('supplements.suggestionsHealth'),
+              rows: suggestions.filter((p) => p.kind !== 'sport'),
+            },
+          ].map(
+            (g) =>
+              g.rows.length > 0 && (
+                <div key={g.key} className="mb-4">
+                  <SectionTitle>{g.title}</SectionTitle>
+                  <div className="flex flex-wrap gap-2">
+                    {g.rows.map((p) => (
+                      <button
+                        key={p.name}
+                        type="button"
+                        onClick={() => setEditing({ supplement: null, preset: p })}
+                        className="flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-panel-2 px-3.5 text-[13.5px] font-medium outline-none transition hover:border-line-strong active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-signal/60"
+                      >
+                        <Plus className="size-3.5 text-muted" aria-hidden />
+                        {p.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ),
+          )}
+          <p className="px-1 text-[12px] leading-snug text-muted">{t('supplements.disclaimer')}</p>
         </section>
       )}
 
