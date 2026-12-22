@@ -82,6 +82,16 @@ son históricos (`--sub-mint` es cian).
 
 ## Movimiento y teclado
 
-Entradas de 220 ms, hojas con curva de iOS, barras que crecen al aparecer; todo se desactiva con
-`prefers-reduced-motion`. Las hojas siguen el viewport visual (`visualViewport`) para no quedar
-bajo el teclado.
+Los tiempos y curvas son variables de `globals.css` (`--ease-screen`, `--ease-out-soft`, `--ease-spring`).
+
+- **Cambio de pantalla**: transición de vista nativa (`app/navigation.ts`, opción `viewTransition` del router). Las
+  pestañas se funden, entrar en una pantalla la desliza desde la derecha y volver la devuelve (`<html data-nav>`);
+  el gesto de atrás de iOS ya trae la suya y no se repite (`data-nav-native`). La pantalla que llega no anima
+  además sus tarjetas (`data-arriving`). Sin soporte, cambio directo.
+- **Hojas**: curva de iOS, se arrastran para cerrar y siguen la velocidad del dedo (`ui/sheetMotion.ts`).
+- **Barra inferior**: la pastilla viaja entre pestañas y se queda en la última en las pantallas interiores (`useTab`).
+- **Datos**: las barras crecen, los trazos se descubren de izquierda a derecha; nunca se mueve la maquetación.
+- **Aviso de carga**: una línea fina (`NavProgress`) solo si el código de la pantalla tarda.
+- `prefers-reduced-motion` lo apaga todo (comprobado: ninguna animación en curso al navegar).
+
+Las hojas siguen el viewport visual (`visualViewport`) para no quedar bajo el teclado.

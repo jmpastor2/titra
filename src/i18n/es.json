@@ -1163,7 +1163,8 @@
       "log": "Registrar",
       "loadAria": "Cargar {{units}} U ({{dose}})",
       "vialLeft_one": "Queda {{count}} toma en el vial",
-      "vialLeft_other": "Quedan {{count}} tomas en el vial"
+      "vialLeft_other": "Quedan {{count}} tomas en el vial",
+      "vialExpired": "El vial caducó el {{date}}: no lo uses"
     },
     "fast": {
       "ask": "Ayuno: ¿cuándo comiste?"
@@ -2501,5 +2502,26 @@
     "gives": "da el {{pct}} %",
     "compareHint": "Con tus viales: el precio por mg y cuánto de lo que dice la etiqueta llegó a la jeringa. Cierra cada vial con «Se acabó» para que la comparación sea fiable.",
     "howTo": "Para comparar, elige el proveedor y el precio al añadir un vial, y ciérralo con «Se acabó» cuando termine."
+  },
+  "gap": {
+    "title_one": "Llevas {{count}} día sin apuntar",
+    "title_other": "Llevas {{count}} días sin apuntar",
+    "ask": "¿Qué ha pasado? Dilo una vez y la pauta vuelve a cuadrar.",
+    "since_one": "{{count}} toma sin apuntar · última el {{date}}",
+    "since_other": "{{count}} tomas sin apuntar · última el {{date}}",
+    "never_one": "{{count}} toma sin apuntar desde el inicio",
+    "never_other": "{{count}} tomas sin apuntar desde el inicio",
+    "stopped": "Lo dejé",
+    "stoppedHint": "Queda en pausa: ni avisos ni tomas perdidas. Lo retomas cuando quieras.",
+    "took": "Sí las tomé, no las apunté",
+    "tookHint_one": "Se apunta {{count}} toma a su hora prevista, sin zona ni vial.",
+    "tookHint_other": "Se apuntan {{count}} tomas a su hora prevista, sin zona ni vial.",
+    "skipped": "No las tomé, pero sigo",
+    "skippedHint": "Quedan como perdidas y continúas con la próxima.",
+    "stoppedDone_one": "Pauta en pausa.",
+    "stoppedDone_other": "{{count}} pautas en pausa.",
+    "tookDone_one": "{{count}} toma apuntada.",
+    "tookDone_other": "{{count}} tomas apuntadas.",
+    "skippedDone": "Anotado. Sigues con la próxima toma."
   }
 }

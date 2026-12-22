@@ -27,6 +27,7 @@ import {
 import { useCountUp } from '@/lib/useCountUp'
 import { useLocale } from '@/lib/useLocale'
 import { fmtWait, slotWhen, type TodayItem } from './agenda'
+import type { VialStanding } from './draw'
 
 /** The ink button takes over from this long before the dose: earlier it is a quiet link. */
 const SOON_MS = DOSE_SOON_H * 3_600_000
@@ -64,7 +65,7 @@ export function NextDoseCard({
   dose,
   units,
   plan,
-  vialLeft,
+  vial,
   track,
   rows,
   unitsOf,
@@ -80,8 +81,8 @@ export function NextDoseCard({
   units: number | null
   /** The same dose on the syringe, drawn under the units. */
   plan: DrawPlan | null
-  /** Doses of this size left in the vial it is drawn from; null when no vial is known. */
-  vialLeft: number | null
+  /** The vial it is drawn from: doses left, or that it has expired; null when none is known. */
+  vial: VialStanding | null
   /** Markers of the day track: every administration from 4 h ago to 20 h ahead. */
   track: readonly TrackItem[]
   /** The other doses of the day, in time order. */
@@ -133,14 +134,20 @@ export function NextDoseCard({
           </div>
           <Load doses={dose.doses} units={units} />
           {units !== null && plan && <PlanSyringe plan={plan} className="-mx-1 mt-1" />}
-          {vialLeft !== null && (
+          {vial && (
             <p
               className={clsx(
                 'readout text-[12.5px] leading-snug',
-                vialLeft <= LOW_VIAL_DOSES ? 'font-semibold text-warn' : 'text-muted',
+                vial.expired
+                  ? 'font-semibold text-danger'
+                  : vial.left <= LOW_VIAL_DOSES
+                    ? 'font-semibold text-warn'
+                    : 'text-muted',
               )}
             >
-              {t('today.hero.vialLeft', { count: vialLeft })}
+              {vial.expired
+                ? t('today.hero.vialExpired', { date: fmtDate(vial.expired, locale, 'EEE d MMM') })
+                : t('today.hero.vialLeft', { count: vial.left })}
             </p>
           )}
           <p

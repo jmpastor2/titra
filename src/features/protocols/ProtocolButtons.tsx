@@ -35,7 +35,7 @@ export function CardActions({ actions: a }: { actions: ProtocolActions }) {
         type="button"
         aria-label={t('protocolMenu.more')}
         onClick={() => a.open('menu')}
-        className="grid size-11 place-items-center rounded-full text-ink-2 transition hover:bg-panel-2 active:scale-95"
+        className="grid size-11 shrink-0 place-items-center rounded-full text-ink-2 transition hover:bg-panel-2 active:scale-95"
       >
         <Ellipsis className="size-5" />
       </button>

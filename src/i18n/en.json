@@ -1163,7 +1163,8 @@
       "log": "Log dose",
       "loadAria": "Draw {{units}} U ({{dose}})",
       "vialLeft_one": "{{count}} dose left in the vial",
-      "vialLeft_other": "{{count}} doses left in the vial"
+      "vialLeft_other": "{{count}} doses left in the vial",
+      "vialExpired": "The vial expired on {{date}}: do not use it"
     },
     "fast": {
       "ask": "Fasting: when did you last eat?"
@@ -2501,5 +2502,26 @@
     "gives": "gives {{pct}} %",
     "compareHint": "From your vials: the price per mg and how much of the label reached the syringe. Close each vial with «Ran out» so the comparison is reliable.",
     "howTo": "To compare, pick the supplier and price when you add a vial, and close it with «Ran out» when it ends."
+  },
+  "gap": {
+    "title_one": "{{count}} day without logging",
+    "title_other": "{{count}} days without logging",
+    "ask": "What happened? Say it once and the plan adds up again.",
+    "since_one": "{{count}} dose not logged · last one on {{date}}",
+    "since_other": "{{count}} doses not logged · last one on {{date}}",
+    "never_one": "{{count}} dose not logged since the start",
+    "never_other": "{{count}} doses not logged since the start",
+    "stopped": "I stopped",
+    "stoppedHint": "It goes on hold: no reminders, no missed doses. Resume whenever you want.",
+    "took": "I took them, I just did not log them",
+    "tookHint_one": "{{count}} dose is logged at its planned time, with no site or vial.",
+    "tookHint_other": "{{count}} doses are logged at their planned times, with no site or vial.",
+    "skipped": "I skipped them, but I carry on",
+    "skippedHint": "They stay as missed and you continue with the next one.",
+    "stoppedDone_one": "Plan on hold.",
+    "stoppedDone_other": "{{count}} plans on hold.",
+    "tookDone_one": "{{count}} dose logged.",
+    "tookDone_other": "{{count}} doses logged.",
+    "skippedDone": "Noted. You continue with the next dose."
   }
 }

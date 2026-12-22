@@ -26,21 +26,27 @@ export interface VialContent {
  */
 export const IN_USE_DAYS = 28
 
-/** Past its label date, or past the in-use period since it got its water. */
-export function pastUse(
-  v: VialFields & Pick<InventoryRow, 'expires_at' | 'opened_at'>,
-  now: Date,
-): boolean {
+type Dated = VialFields & Pick<InventoryRow, 'expires_at' | 'opened_at'>
+
+/**
+ * The last day the vial can be used: its label date or, once it got its water, the end of the
+ * in-use period, whichever comes first. Null when neither is known.
+ */
+export function lastUseDay(v: Dated): Date | null {
   const day = (iso: string) => new Date(`${iso.slice(0, 10)}T00:00`)
+  const label = v.expires_at ? day(v.expires_at) : null
+  if (!v.opened_at || !concentrationOf(v)) return label
+  const inUse = day(v.opened_at)
+  inUse.setDate(inUse.getDate() + IN_USE_DAYS)
+  return label && label < inUse ? label : inUse
+}
+
+/** Past its label date, or past the in-use period since it got its water. */
+export function pastUse(v: Dated, now: Date): boolean {
+  const last = lastUseDay(v)
   const today = new Date(now)
   today.setHours(0, 0, 0, 0)
-  if (v.expires_at && day(v.expires_at) < today) return true
-  if (v.opened_at && concentrationOf(v)) {
-    const last = day(v.opened_at)
-    last.setDate(last.getDate() + IN_USE_DAYS)
-    return last < today
-  }
-  return false
+  return last !== null && last < today
 }
 
 /** Rounding slack when comparing mg that went through divisions. */

@@ -36,7 +36,7 @@ function props(now: Date, { fresh = false } = {}): Props {
     dose,
     units: focus ? 15 : (next?.totalUnits ?? null),
     plan: null,
-    vialLeft: null,
+    vial: null,
     track: trackItems(window, heroKey),
     rows: heroRows(today, window, heroKey),
     unitsOf: () => null,
@@ -104,6 +104,15 @@ describe('NextDoseCard', () => {
   it('leaves out every button in a shared, read-only view', () => {
     show({ ...props(MONDAY, { fresh: true }), readOnly: true })
     expect(screen.queryByRole('button')).toBeNull()
+  })
+
+  it('says how far the vial goes, or that it is not to be used', () => {
+    show({ ...props(SUNDAY), vial: { left: 9, expired: null } })
+    expect(screen.getByText('Quedan 9 tomas en el vial')).toBeInTheDocument()
+    cleanup()
+    show({ ...props(SUNDAY), vial: { left: 9, expired: new Date(2026, 9, 1) } })
+    expect(screen.queryByText(/Quedan 9/)).toBeNull()
+    expect(screen.getByText('El vial caducó el jue 1 oct: no lo uses')).toHaveClass('text-danger')
   })
 
   it('says when nothing is planned', () => {

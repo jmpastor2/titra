@@ -3,6 +3,7 @@ import type { InventoryRow } from '@/data/database.types'
 import {
   activeVial,
   pastUse,
+  lastUseDay,
   concentrationFor,
   concentrationOf,
   drawPartFor,
@@ -347,5 +348,13 @@ describe('a vial past its use date', () => {
     expect(activeVial([old], 'retatrutide', 2, now)?.id).toBe('old')
     expect(pastUse(old, now)).toBe(true)
     expect(pastUse(fresh, now)).toBe(false)
+  })
+
+  it('knows the last day of use: the label or the 28 days, whichever comes first', () => {
+    const open = vial({ opened_at: '2026-09-01', expires_at: null })
+    expect(lastUseDay(open)).toEqual(new Date(2026, 8, 29))
+    expect(lastUseDay({ ...open, expires_at: '2026-09-10' })).toEqual(new Date(2026, 8, 10))
+    expect(lastUseDay({ ...open, expires_at: '2027-01-01' })).toEqual(new Date(2026, 8, 29))
+    expect(lastUseDay({ ...open, opened_at: null })).toBeNull()
   })
 })

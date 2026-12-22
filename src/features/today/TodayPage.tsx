@@ -5,12 +5,14 @@ import { usePatientScope } from '@/app/scope'
 import { Later } from '@/components/ui/Later'
 import { SectionTitle, Skeleton } from '@/components/ui/primitives'
 import type { InventoryRow } from '@/data/database.types'
-import { useInventory } from '@/data/hooks'
+import { useAlertDismissals, useInventory } from '@/data/hooks'
+import { useSession } from '@/features/auth/SessionProvider'
 import { CycleDecisions } from '@/features/cycle/CycleDecisions'
 import { DayCard } from '@/features/day/DayCard'
 import { LogDoseSheet } from '@/features/doses/LogDoseSheet'
 import { useExposure } from '@/features/exposure/useExposure'
 import { needsFasting } from '@/features/fasting/fasting'
+import { GapCard } from '@/features/gap/GapCard'
 import { useStock } from '@/features/inventory/useStock'
 import { FastingSheet } from '@/features/quicklog/FastingSheet'
 import { QuickLog } from '@/features/quicklog/QuickLog'
@@ -20,7 +22,7 @@ import { useReminderPrefs } from '@/features/reminders/useReminders'
 import { useLocale } from '@/lib/useLocale'
 import { useNow } from '@/lib/useNow'
 import { buildToday, focusItem, longDate } from './agenda'
-import { dosesLeftInVial, drawPlan, unitsToDraw } from './draw'
+import { drawPlan, unitsToDraw, vialStanding } from './draw'
 import { FastingLine } from './FastingLine'
 import { KpiGrid } from './KpiGrid'
 import { LevelsCard, LevelsCardSkeleton } from './LevelsCard'
@@ -39,7 +41,8 @@ type SheetState =
   { kind: 'dose'; protocolId?: string | null; plannedAt?: Date } | { kind: 'fasting' } | null
 
 /**
- * Hoy, a calm control panel in six blocks: the date; the next dose with the day around it;
+ * Hoy, a calm control panel in six blocks: the date (and, when the log stopped weeks ago, what
+ * happened); the next dose with the day around it;
  * four tiles that say whether the plan is on track; the one decision the cycles ask for; the
  * quick log; and the levels. A stock problem that cannot wait, or reminders switched off, adds
  * one slim row. `embedded` renders the page inside another screen (a shared, read-only view)
@@ -73,6 +76,12 @@ export function TodayPage({ embedded = false }: { embedded?: boolean }) {
       )
   }
 
+  // The question on top needs to know what was already answered: the cards wait for both, or it
+  // would push them down when it came.
+  const { user } = useSession()
+  const answers = useAlertDismissals(readOnly ? undefined : user?.id)
+  const pending = exposure.isPending || answers.isLoading
+
   const { protocols, doses } = exposure
   const vials = inventory.data ?? NO_VIALS
   const hasProtocols = protocols.some((p) => p.status === 'active')
@@ -94,7 +103,7 @@ export function TodayPage({ embedded = false }: { embedded?: boolean }) {
       dose,
       units: focus ? unitsToDraw(focus.doses, vials) : (next?.totalUnits ?? null),
       plan: dose ? drawPlan(dose.doses, vials) : null,
-      vialLeft: dose ? dosesLeftInVial(dose.doses, vials) : null,
+      vial: dose ? vialStanding(dose.doses, vials, now) : null,
       track: trackItems(window, heroKey),
       rows: heroRows(today, window, heroKey),
     }
@@ -144,7 +153,9 @@ export function TodayPage({ embedded = false }: { embedded?: boolean }) {
         </header>
       )}
 
-      {exposure.isPending ? (
+      {!readOnly && !pending && <GapCard now={now} />}
+
+      {pending ? (
         <div className="card p-4" aria-hidden>
           <Skeleton className="h-[260px] w-full" />
         </div>
@@ -155,7 +166,7 @@ export function TodayPage({ embedded = false }: { embedded?: boolean }) {
           dose={day.dose}
           units={day.units}
           plan={day.plan}
-          vialLeft={day.vialLeft}
+          vial={day.vial}
           track={day.track}
           rows={day.rows}
           unitsOf={(item) => unitsToDraw(item.doses, vials)}
@@ -173,9 +184,9 @@ export function TodayPage({ embedded = false }: { embedded?: boolean }) {
         />
       )}
 
-      {!exposure.isPending && <DayCard now={now} readOnly={readOnly} />}
+      {!pending && <DayCard now={now} readOnly={readOnly} />}
 
-      {hasProtocols && !exposure.isPending && (
+      {hasProtocols && !pending && (
         <KpiGrid kpis={kpis} vials={vials} now={now} linked={!readOnly} />
       )}
 
@@ -187,7 +198,7 @@ export function TodayPage({ embedded = false }: { embedded?: boolean }) {
       <Later>
         {!readOnly && <QuickLog className="mt-2" omit={omit} max={QUICK_TILES} />}
 
-        {(exposure.isPending || tracked.length > 0) && (
+        {(pending || tracked.length > 0) && (
           <section aria-label={t('today.levels')}>
             <SectionTitle
               action={
@@ -200,7 +211,7 @@ export function TodayPage({ embedded = false }: { embedded?: boolean }) {
             >
               {t('today.levels')}
             </SectionTitle>
-            {exposure.isPending ? <LevelsCardSkeleton /> : <LevelsCard items={tracked} />}
+            {pending ? <LevelsCardSkeleton /> : <LevelsCard items={tracked} />}
           </section>
         )}
 

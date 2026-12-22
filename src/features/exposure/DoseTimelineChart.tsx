@@ -171,7 +171,7 @@ export function DoseTimelineChart({
         role="img"
         aria-label={aria}
         tabIndex={0}
-        className="block touch-pan-y select-none outline-none focus-visible:ring-1 focus-visible:ring-signal/50"
+        className="block max-w-full touch-pan-y select-none outline-none focus-visible:ring-1 focus-visible:ring-signal/50"
         {...handlers}
       >
         <YAxisGrid ticks={y.ticks} box={box} y={yScale} decimals={decimals} locale={locale} />

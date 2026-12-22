@@ -1,4 +1,4 @@
-# Estado del proyecto (2026-10-13)
+# Estado del proyecto (2026-12-22)
 
 Publicado en https://jmpastor2.github.io/titra/ (GitHub Pages, despliegue por Actions al hacer push a `main`).
 
@@ -98,6 +98,19 @@ Publicado en https://jmpastor2.github.io/titra/ (GitHub Pages, despliegue por Ac
   - **«Se acabó»** en los viales en uso (`inventory/VialEndSheet.tsx`, `vialEnd.ts`): cómo terminó (antes de tiempo,
     previsto, caducó, perdido), lo que dio frente a la etiqueta y las tomas que faltaron; deshacer en el aviso.
   - Más: grupo «Stock» (Inventario y Proveedores); Mi día y Suplementos en «Mi pauta».
+
+- Movimiento, rendimiento y vuelta tras una pausa (2026-12-22):
+  - **Transiciones de pantalla** nativas, hojas arrastrables, barra inferior, avisos y gráficas (`DESIGN.md`, Movimiento).
+  - **Rendimiento** (CPU 4x): Progreso pinta en 77 ms (antes 319) y la primera pantalla en 590 ms (antes 680), sin
+    saltos (CLS 0). Un solo `ResizeObserver` para todas las gráficas (`exposure/useChartWidth.ts`), formateadores de
+    `Intl` reutilizados (`lib/format.ts`), comparar textos sin `localeCompare` (`lib/compare.ts`) y lo que queda
+    bajo el pliegue después del primer pintado (`ui/Later.tsx`, `useLater`).
+  - **«Llevas N días sin apuntar»** (`features/gap`): con 6 días y 3 tomas seguidas sin registrar, Hoy pregunta una vez
+    por hueco: «Lo dejé» (pausa la pauta), «Sí las tomé» (las apunta a su hora, sin zona ni vial: no toca el stock) o
+    «No las tomé, pero sigo» (`alert_dismissals`, clave `gap:<pauta>:<última toma>`). Las tres se deshacen.
+  - **Vial caducado**: la próxima toma dice «El vial caducó el…: no lo uses» en vez de las tomas que quedan
+    (`vialStanding` en `today/draw.ts`, `lastUseDay` en `inventory/vials.ts`).
+  - A 320 px las gráficas ya no ensanchan la página.
 
 ## Pendiente
 

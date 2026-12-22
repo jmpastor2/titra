@@ -113,7 +113,7 @@ export function OutlookChart({
           role="img"
           aria-label={summary}
           tabIndex={0}
-          className="block touch-pan-y select-none outline-none focus-visible:ring-1 focus-visible:ring-signal/50"
+          className="block max-w-full touch-pan-y select-none outline-none focus-visible:ring-1 focus-visible:ring-signal/50"
           {...handlers}
         >
           <OutlookLayers
