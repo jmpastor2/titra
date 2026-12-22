@@ -3,7 +3,7 @@ import { LogOut } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { Button } from '@/components/ui/Button'
 import { useToast } from '@/components/ui/Toast'
-import { BrandMark } from '@/features/auth/BrandMark'
+import { BrandHero } from '@/components/brand/Brand'
 import { useSession } from '@/features/auth/SessionProvider'
 import { signOut } from '@/features/auth/signOut'
 import { useAccess } from './data'
@@ -33,7 +33,7 @@ export function AccessPending({ verdict }: { verdict: 'pending' | 'rejected' }) 
     <div className="safe-top safe-bottom mx-auto flex min-h-dvh w-full max-w-sm flex-col px-6">
       <div className="min-h-10 flex-[1.1]" />
 
-      <BrandMark />
+      <BrandHero motion="in" tagline />
 
       <div className="mt-10 text-center" role="status">
         <h2 className="text-[20px] font-semibold tracking-[-0.015em]">

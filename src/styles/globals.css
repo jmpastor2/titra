@@ -24,6 +24,7 @@
   --ink-2: #3d4057;
   --muted: #6c7088;
   --signal: #5856d6;
+  --brand-glass: #cfd0ee;
   --signal-ink: #ffffff;
   --signal-soft: rgb(88 86 214 / 0.1);
   --signal-glow: 0 0 0 transparent;
@@ -72,6 +73,7 @@
   --ink-2: #c4c7d4;
   --muted: #8b90a5;
   --signal: #8f93ff;
+  --brand-glass: #3f4268;
   --signal-ink: #0b0c1f;
   --signal-soft: rgb(143 147 255 / 0.14);
   --signal-glow: 0 0 0 transparent;
@@ -103,6 +105,7 @@
     --ink-2: #c4c7d4;
     --muted: #8b90a5;
     --signal: #8f93ff;
+    --brand-glass: #3f4268;
     --signal-ink: #0b0c1f;
     --signal-soft: rgb(143 147 255 / 0.14);
     --signal-glow: 0 0 0 transparent;
@@ -318,6 +321,13 @@
       transform 0.32s var(--ease-spring),
       opacity 0.2s ease-out;
   }
+  /* The level of the vial in the mark: filling once, or going up and down while it loads. */
+  .level-in {
+    animation: level-in 0.9s var(--ease-out-soft) 0.1s backwards;
+  }
+  .level-loading {
+    animation: level-loading 1.7s ease-in-out infinite;
+  }
   /* A control giving under the finger, quick going down and soft coming back. */
   .press {
     transition-property: transform, color, background-color, opacity;
@@ -372,6 +382,16 @@
 
 /* Cards fade in where they stand: rising a few pixels made every screen seem to jump as
    its data arrived. */
+@keyframes level-in {
+  from {
+    transform: translateY(160px);
+  }
+}
+@keyframes level-loading {
+  50% {
+    transform: translateY(72px);
+  }
+}
 @keyframes fade-in {
   from {
     opacity: 0;

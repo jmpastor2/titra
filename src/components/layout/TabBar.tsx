@@ -30,6 +30,11 @@ export function TabBar() {
       aria-label={t('nav.main')}
       className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(env(safe-area-inset-bottom),10px)]"
     >
+      {/* What scrolls under the dock fades out instead of showing through its edges. */}
+      <span
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 -z-10 h-[calc(100%+20px)] bg-linear-to-t from-canvas from-40% to-transparent"
+      />
       <div className="dock pointer-events-auto mx-auto max-w-md rounded-[26px] border border-line bg-panel/80 p-1.5 shadow-2xl backdrop-blur-xl">
         <ul className="relative grid grid-cols-5">
           <li

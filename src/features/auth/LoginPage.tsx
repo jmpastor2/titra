@@ -2,12 +2,12 @@ import { CircleAlert, MailCheck } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate } from 'react-router-dom'
+import { BrandHero } from '@/components/brand/Brand'
 import { Button } from '@/components/ui/Button'
 import { Field, Input } from '@/components/ui/Field'
 import { useToast } from '@/components/ui/Toast'
 import { currentLocale } from '@/i18n'
 import { requireSupabase } from '@/lib/supabase'
-import { BrandMark } from './BrandMark'
 import { useSession } from './SessionProvider'
 
 type Mode = 'signin' | 'signup' | 'reset'
@@ -99,7 +99,7 @@ export function LoginPage() {
     <div className="safe-top safe-bottom mx-auto flex min-h-dvh w-full max-w-sm flex-col px-6">
       <div className="min-h-10 flex-[1.1]" />
 
-      <BrandMark />
+      <BrandHero motion="in" tagline />
 
       <form onSubmit={submit} className="mt-10 flex flex-col gap-4">
         {mode !== 'signin' && (

@@ -228,15 +228,11 @@ export function DosesPage() {
 
       {/* Within thumb reach; an empty log has its own button. */}
       {!readOnly && admins.length > 0 && (
-        <FloatingAction>
-          <Button
-            className="pointer-events-auto shadow-xl"
-            leading={<Plus className="size-5" />}
-            onClick={() => setLogging({})}
-          >
-            {t('doses.logShort')}
-          </Button>
-        </FloatingAction>
+        <FloatingAction
+          icon={<Plus className="size-5" />}
+          label={t('doses.logShort')}
+          onClick={() => setLogging({})}
+        />
       )}
 
       <LogDoseSheet

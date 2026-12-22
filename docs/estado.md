@@ -1,4 +1,4 @@
-# Estado del proyecto (2026-12-22)
+# Estado del proyecto (2026-12-23)
 
 Publicado en https://jmpastor2.github.io/titra/ (GitHub Pages, despliegue por Actions al hacer push a `main`).
 
@@ -111,6 +111,11 @@ Publicado en https://jmpastor2.github.io/titra/ (GitHub Pages, despliegue por Ac
   - **Vial caducado**: la próxima toma dice «El vial caducó el…: no lo uses» en vez de las tomas que quedan
     (`vialStanding` en `today/draw.ts`, `lastUseDay` en `inventory/vials.ts`).
   - A 320 px las gráficas ya no ensanchan la página.
+
+- Marca nueva (2026-12-23, `DESIGN.md`, Marca): símbolo T-vial y nombre dibujado en Hoy, acceso, espera de acceso,
+  bienvenida y carga; iconos, distintivo de avisos y 12 pantallas de arranque (se añade el iPhone Air) con
+  `scripts/brand.py`. El botón «Registrar» de Registro se encoge al leer. En el iPhone el icono y el arranque solo
+  cambian al quitar la app de la pantalla de inicio y volver a añadirla.
 
 ## Pendiente
 

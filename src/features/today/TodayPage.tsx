@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
+import { BrandRow } from '@/components/brand/Brand'
 import { usePatientScope } from '@/app/scope'
 import { Later } from '@/components/ui/Later'
 import { SectionTitle, Skeleton } from '@/components/ui/primitives'
@@ -134,12 +135,20 @@ export function TodayPage({ embedded = false }: { embedded?: boolean }) {
       }
     >
       {!embedded && (
-        <header className="mb-1 flex items-end justify-between gap-3">
+        <header className="mb-1 flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="text-[13.5px] font-medium text-muted">{longDate(now, locale)}</p>
-            <h1 className="mt-0.5 break-words font-display text-[34px] font-bold leading-tight">
-              {readOnly ? patient?.display_name : t('today.title')}
+            {/* The dock already says this is Hoy: here goes the name of the app. */}
+            <h1 className="break-words font-display text-[34px] font-bold leading-tight">
+              {readOnly ? (
+                patient?.display_name
+              ) : (
+                <>
+                  <BrandRow />
+                  <span className="sr-only">{t('today.title')}</span>
+                </>
+              )}
             </h1>
+            <p className="mt-1.5 text-[13.5px] font-medium text-muted">{longDate(now, locale)}</p>
           </div>
           {!readOnly && (
             <Link

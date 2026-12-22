@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Splash } from '@/components/layout/Splash'
+import { BrandRow } from '@/components/brand/Brand'
 import { Button } from '@/components/ui/Button'
 import { Card } from '@/components/ui/Card'
 import { Field, Input } from '@/components/ui/Field'
@@ -11,7 +12,6 @@ import type { ProfileRow } from '@/data/database.types'
 import { useProfile, useUpdateProfile } from '@/data/hooks'
 import { setLocale, type AppLocale } from '@/i18n'
 import { goalText, parseGoal } from '@/features/settings/profileForm'
-import { BrandMark } from './BrandMark'
 import { useSession } from './SessionProvider'
 
 type Sex = 'M' | 'F' | 'O'
@@ -94,7 +94,7 @@ export function OnboardingForm({
   return (
     <div className="safe-top safe-bottom mx-auto min-h-dvh w-full max-w-md px-5 pb-8">
       <div className="pt-6">
-        <BrandMark compact />
+        <BrandRow />
       </div>
       <h1 className="mt-9 font-display text-[30px] font-bold leading-[1.1] tracking-[-0.03em]">
         {t('onboarding.welcome')}

@@ -15,6 +15,16 @@ tarjeta y gráficos pequeños que muestran la forma, nunca decoración.
 - **Texto entero.** Ningún nombre se corta con «…»: se parte en dos líneas. 320 px funciona.
 - **Nada verde.** «Bien» es iris, «atención» ámbar, «mal» rosa.
 
+## Marca
+
+- **Símbolo**: una T que es un vial. Tapón en tinta, cristal y lo que queda dentro en iris, con el nivel inclinado
+  como al cargar una dosis. **Nombre**: «Titra» dibujado, de extremos rectos; el punto de la i lleva el mismo corte.
+- En la app son SVG con los tokens del tema (`components/brand/Brand.tsx`); iconos, distintivo de los avisos y
+  pantallas de arranque salen de `python scripts/brand.py` con las mismas medidas. Se cambian los dos a la vez.
+- Al cargar, el nivel del vial sube y baja: no hay rueda de espera. Al entrar se llena una vez.
+- Arriba de Hoy va la marca con la fecha (la barra inferior ya dice «Hoy»). En el resto manda el título de la pantalla.
+- La pantalla de arranque de iOS y `Splash.tsx` colocan lo mismo en el mismo sitio: una se convierte en la otra.
+
 ## Tipografía
 
 - Texto y títulos: la fuente del sistema (SF Pro en iPhone). Títulos grandes en negrita con
@@ -90,6 +100,8 @@ Los tiempos y curvas son variables de `globals.css` (`--ease-screen`, `--ease-ou
   además sus tarjetas (`data-arriving`). Sin soporte, cambio directo.
 - **Hojas**: curva de iOS, se arrastran para cerrar y siguen la velocidad del dedo (`ui/sheetMotion.ts`).
 - **Barra inferior**: la pastilla viaja entre pestañas y se queda en la última en las pantallas interiores (`useTab`).
+- **Botón flotante** (`ui/FloatingAction.tsx`): al leer hacia abajo se queda en su icono y no tapa filas; al subir
+  recupera el texto. Lo que pasa por debajo de la barra inferior se desvanece.
 - **Datos**: las barras crecen, los trazos se descubren de izquierda a derecha; nunca se mueve la maquetación.
 - **Aviso de carga**: una línea fina (`NavProgress`) solo si el código de la pantalla tarda.
 - `prefers-reduced-motion` lo apaga todo (comprobado: ninguna animación en curso al navegar).
