@@ -19,6 +19,7 @@ import type { DoseUnit } from '@/domain/types'
 import { stepChanges, type StepChange } from '@/features/exposure/chartScale'
 import { fmtFixed } from '@/features/quicklog/text'
 import { fmtNumber, type Locale } from '@/lib/format'
+import { byText } from '@/lib/compare'
 
 const DAY_MS = 86_400_000
 
@@ -167,7 +168,7 @@ export interface ProtocolLane {
 export function protocolLanes(protocols: readonly ProtocolRow[], w: TimeWindow): ProtocolLane[] {
   return protocols
     .filter((p) => p.status === 'active')
-    .toSorted((a, b) => a.start_date.localeCompare(b.start_date))
+    .toSorted((a, b) => byText(a.start_date, b.start_date))
     .flatMap((row): ProtocolLane[] => {
       const like = toProtocolLike(row)
       if (like.steps.length === 0) return []

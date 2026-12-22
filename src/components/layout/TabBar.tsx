@@ -1,47 +1,63 @@
 import { clsx } from 'clsx'
 import { BookOpen, FlaskConical, LineChart, ListChecks, MoreHorizontal } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useLocation } from 'react-router-dom'
+import { FROM_DOCK } from '@/app/navigation'
+import { useTab } from './useTab'
 
-/** Floating dock. The active tab is the only filled element in it; labels stay in sentence case so they read at a glance. */
+const TABS = [
+  { to: '/', label: 'nav.today', icon: FlaskConical },
+  { to: '/log', label: 'nav.log', icon: ListChecks },
+  { to: '/progress', label: 'nav.progress', icon: LineChart },
+  { to: '/wiki', label: 'nav.wiki', icon: BookOpen },
+  { to: '/more', label: 'nav.more', icon: MoreHorizontal },
+] as const
+
+/** The tab a screen belongs to: itself, or the one it hangs from ("/wiki/retatrutide"). */
+const tabOf = (pathname: string) =>
+  TABS.findIndex(({ to }) => pathname === to || (to !== '/' && pathname.startsWith(`${to}/`)))
+
+/**
+ * Floating dock. The active tab is the only filled element in it: one pill that slides from tab
+ * to tab. Labels stay in sentence case so they read at a glance.
+ */
 export function TabBar() {
   const { t } = useTranslation()
-  const items = [
-    { to: '/', label: t('nav.today'), icon: FlaskConical, end: true },
-    { to: '/log', label: t('nav.log'), icon: ListChecks },
-    { to: '/progress', label: t('nav.progress'), icon: LineChart },
-    { to: '/wiki', label: t('nav.wiki'), icon: BookOpen },
-    { to: '/more', label: t('nav.more'), icon: MoreHorizontal },
-  ]
+  const active = useTab(tabOf(useLocation().pathname))
 
   return (
     <nav
       aria-label={t('nav.main')}
-      className="fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(env(safe-area-inset-bottom),10px)]"
+      className="pointer-events-none fixed inset-x-0 bottom-0 z-40 px-3 pb-[max(env(safe-area-inset-bottom),10px)]"
     >
-      <ul className="mx-auto flex max-w-md items-stretch justify-around rounded-[26px] border border-line bg-panel/80 px-1.5 py-1.5 shadow-2xl backdrop-blur-xl">
-        {items.map(({ to, label, icon: Icon, end }) => (
-          <li key={to} className="flex-1">
-            <NavLink
-              to={to}
-              end={end}
-              className={({ isActive }) =>
-                clsx(
-                  'flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[20px] py-1.5 text-[11px] font-semibold tracking-[0.01em] transition-colors active:scale-[0.97]',
-                  isActive ? 'bg-panel-3 text-ink' : 'text-muted hover:text-ink-2',
-                )
-              }
-            >
-              {({ isActive }) => (
-                <>
-                  <Icon className={clsx('size-[20px]')} strokeWidth={isActive ? 2.3 : 1.9} />
-                  {label}
-                </>
-              )}
-            </NavLink>
-          </li>
-        ))}
-      </ul>
+      <div className="dock pointer-events-auto mx-auto max-w-md rounded-[26px] border border-line bg-panel/80 p-1.5 shadow-2xl backdrop-blur-xl">
+        <ul className="relative grid grid-cols-5">
+          <li
+            aria-hidden
+            className="slide-thumb absolute inset-y-0 left-0 w-1/5 rounded-[20px] bg-panel-3"
+            style={{
+              transform: `translateX(${Math.max(0, active) * 100}%)`,
+              opacity: active < 0 ? 0 : 1,
+            }}
+          />
+          {TABS.map(({ to, label, icon: Icon }, i) => (
+            <li key={to} className="relative">
+              <NavLink
+                to={to}
+                end={to === '/'}
+                state={FROM_DOCK}
+                className={clsx(
+                  'press flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-[20px] py-1.5 text-[11px] font-semibold tracking-[0.01em] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-signal/60',
+                  i === active ? 'text-ink' : 'text-muted hover:text-ink-2',
+                )}
+              >
+                <Icon className="size-[20px]" strokeWidth={i === active ? 2.3 : 1.9} />
+                {t(label)}
+              </NavLink>
+            </li>
+          ))}
+        </ul>
+      </div>
     </nav>
   )
 }

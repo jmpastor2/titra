@@ -2,7 +2,13 @@
   "app": {
     "name": "Titra",
     "tagline": "Tu control de péptidos",
-    "disclaimer": "Titra es una herramienta de registro y referencia. No sustituye el criterio de tu médico ni recomienda dosis. Las curvas son estimaciones basadas en modelos farmacocinéticos poblacionales."
+    "disclaimer": "Titra es una herramienta de registro y referencia. No sustituye el criterio de tu médico ni recomienda dosis. Las curvas son estimaciones basadas en modelos farmacocinéticos poblacionales.",
+    "screenError": {
+      "title": "Esta pantalla ha fallado",
+      "hint": "Lo que tienes guardado está a salvo. Vuelve a cargarla; si se repite, prueba desde Hoy.",
+      "reload": "Volver a cargar",
+      "home": "Ir a Hoy"
+    }
   },
   "common": {
     "save": "Guardar",

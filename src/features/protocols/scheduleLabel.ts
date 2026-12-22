@@ -2,15 +2,13 @@ import { useTranslation } from 'react-i18next'
 import { splitNightTime } from '@/domain/dosing/schedule'
 import type { ScheduleStep } from '@/domain/types'
 import { useLocale } from '@/lib/useLocale'
+import { fmtWeekday } from '@/lib/format'
 
 /** "L–V · 22:00" / "cada 7 d · 09:00" */
 export function useScheduleLabel() {
   const { t } = useTranslation()
   const { locale } = useLocale()
-  const narrow = (d: number) =>
-    new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', { weekday: 'narrow' })
-      .format(new Date(2026, 2, 1 + d))
-      .toUpperCase()
+  const narrow = (d: number) => fmtWeekday(d, locale).toUpperCase()
   return (steps: readonly ScheduleStep[], times: readonly string[]) => {
     const s = steps.find((x) => !x.pause)
     if (!s) return '—'

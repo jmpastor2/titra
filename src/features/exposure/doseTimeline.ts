@@ -23,6 +23,7 @@ import {
 import type { DoseEvent, ProtocolLike } from '@/domain/types'
 import { ON_TIME_MIN } from '@/features/doses/delta'
 import { stepChanges, type StepChange } from './chartScale'
+import { byText } from '@/lib/compare'
 
 const HOUR_MS = 3_600_000
 const MIN_MS = 60_000
@@ -264,7 +265,7 @@ export function buildTimeline(input: TimelineInput): TimelineModel {
     }
   }
 
-  items.sort((a, b) => a.at.getTime() - b.at.getTime() || a.key.localeCompare(b.key))
+  items.sort((a, b) => a.at.getTime() - b.at.getTime() || byText(a.key, b.key))
   const present = new Set(items.map((i) => i.state))
   return {
     from,

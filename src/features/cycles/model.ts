@@ -8,6 +8,7 @@ import type { ProtocolRow, ProtocolStatus } from '@/data/database.types'
 import { parseComponents, toProtocolLike } from '@/data/mappers'
 import { cycleInfo, type CycleInfo } from '@/domain/dosing/cycle'
 import type { ProtocolLike } from '@/domain/types'
+import { byText } from '@/lib/compare'
 
 export interface CycleView {
   row: ProtocolRow
@@ -125,7 +126,7 @@ export function buildCycleViews(rows: readonly ProtocolRow[], now: Date): CycleV
     const ordered = group.toSorted(
       (a, b) =>
         a.info.startsOn.getTime() - b.info.startsOn.getTime() ||
-        a.row.created_at.localeCompare(b.row.created_at),
+        byText(a.row.created_at, b.row.created_at),
     )
     ordered.forEach((entry, i) =>
       views.push({

@@ -7,10 +7,22 @@ export type Locale = 'es' | 'en'
 const dfLocale = (l: Locale) => (l === 'es' ? es : enUS)
 const intlLocale = (l: Locale) => (l === 'es' ? 'es-ES' : 'en-US')
 
+/**
+ * Building a formatter costs a hundred times more than using it, and a screen writes hundreds
+ * of figures: each kind is built once and kept.
+ */
+const formatters = new Map<string, Intl.NumberFormat>()
+export function numberFormat(locale: string, options: Intl.NumberFormatOptions): Intl.NumberFormat {
+  const key = `${locale} ${JSON.stringify(options)}`
+  let f = formatters.get(key)
+  if (!f) formatters.set(key, (f = new Intl.NumberFormat(locale, options)))
+  return f
+}
+
 export function fmtNumber(value: number, locale: Locale, maxFractionDigits = 2): string {
-  return new Intl.NumberFormat(intlLocale(locale), {
-    maximumFractionDigits: maxFractionDigits,
-  }).format(value)
+  return numberFormat(intlLocale(locale), { maximumFractionDigits: maxFractionDigits }).format(
+    value,
+  )
 }
 
 const DOSE_LABEL: Record<DoseUnit, string> = {
@@ -61,7 +73,7 @@ export function fmtDoseList(
 }
 
 export function fmtPercent(fraction: number, locale: Locale, digits = 0): string {
-  return new Intl.NumberFormat(intlLocale(locale), {
+  return numberFormat(intlLocale(locale), {
     style: 'percent',
     maximumFractionDigits: digits,
   }).format(fraction)
@@ -112,9 +124,28 @@ export function fromDateTimeInputs(date: string, time: string): Date {
 
 /** An amount of money, in euros (the app's audience); «3,50 €». */
 export function fmtMoney(value: number, locale: Locale, maxFractionDigits = 2): string {
-  return new Intl.NumberFormat(locale === 'es' ? 'es-ES' : 'en-GB', {
+  return numberFormat(locale === 'es' ? 'es-ES' : 'en-GB', {
     style: 'currency',
     currency: 'EUR',
     maximumFractionDigits: maxFractionDigits,
   }).format(value)
+}
+
+const weekdayNames = new Map<string, string[]>()
+
+/** Name of a weekday, 0 = Sunday: «l», «lun» or «lunes» by `style`. */
+export function fmtWeekday(
+  day: number,
+  locale: Locale,
+  style: 'narrow' | 'short' | 'long' = 'narrow',
+): string {
+  const key = `${locale} ${style}`
+  let names = weekdayNames.get(key)
+  if (!names) {
+    const f = new Intl.DateTimeFormat(intlLocale(locale), { weekday: style })
+    // 1 March 2026 is a Sunday.
+    names = Array.from({ length: 7 }, (_, i) => f.format(new Date(2026, 2, 1 + i)))
+    weekdayNames.set(key, names)
+  }
+  return names[day % 7]!
 }

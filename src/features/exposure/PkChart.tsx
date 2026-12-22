@@ -265,7 +265,13 @@ export function PkChart({
             <stop offset="100%" stopColor={color} stopOpacity={0.02} />
           </linearGradient>
           <clipPath id={`${gradId}-clip`}>
-            <rect x={box.x0} y={box.y0 - 2} width={box.width} height={box.height + 4} />
+            <rect
+              className="clip-reveal"
+              x={box.x0}
+              y={box.y0 - 2}
+              width={box.width}
+              height={box.height + 4}
+            />
           </clipPath>
         </defs>
 

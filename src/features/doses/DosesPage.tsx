@@ -10,6 +10,7 @@ import { FloatingAction } from '@/components/ui/FloatingAction'
 import { EmptyState, Skeleton } from '@/components/ui/primitives'
 import { useDoses, useInventory, useProtocols } from '@/data/hooks'
 import { fmtRelativeDay } from '@/lib/format'
+import { useLater } from '@/lib/useLater'
 import { useLocale } from '@/lib/useLocale'
 import { useNow } from '@/lib/useNow'
 import { AdministrationRow } from './AdministrationRow'
@@ -37,6 +38,8 @@ import { doseCells } from './week'
 
 /** Days of the log shown at first, and added with each "show more". */
 const DAYS_PER_PAGE = 14
+/** Days that fill the first screen; the rest of the page is drawn just after. */
+const DAYS_IN_VIEW = 4
 
 type Overlay = { kind: 'actions' | 'edit' | 'delete' | 'assign'; key: string }
 
@@ -96,7 +99,7 @@ export function DosesPage() {
     [admins, filter],
   )
   const days = useMemo(() => groupByDay(filtered, cells), [filtered, cells])
-  const visibleDays = days.slice(0, shownDays)
+  const visibleDays = days.slice(0, useLater() ? shownDays : DAYS_IN_VIEW)
 
   const openActions = useCallback((key: string) => setOverlay({ kind: 'actions', key }), [])
   const assignExtra = useCallback(

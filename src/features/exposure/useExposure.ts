@@ -28,6 +28,7 @@ import {
 import type { DoseEvent, PkParams, ProtocolLike } from '@/domain/types'
 import { shortName } from '@/features/doses/substanceNames'
 import { hasMeaningfulCurve } from './levelSummary'
+import { byText } from '@/lib/compare'
 
 /** A compound that goes in the same syringe or blend vial as the series' primary one. */
 export interface PartnerSeries {
@@ -110,20 +111,20 @@ export function byDisplayOrder(a: CompoundExposure, b: CompoundExposure): number
   if (!oa || !ob) {
     return (
       (b.lastDose?.at.getTime() ?? 0) - (a.lastDose?.at.getTime() ?? 0) ||
-      a.compoundId.localeCompare(b.compoundId)
+      byText(a.compoundId, b.compoundId)
     )
   }
   if (oa.id === ob.id) {
     return (
       Number(Boolean(a.partnerOf)) - Number(Boolean(b.partnerOf)) ||
-      a.compoundId.localeCompare(b.compoundId)
+      byText(a.compoundId, b.compoundId)
     )
   }
   return (
-    oa.start_date.localeCompare(ob.start_date) ||
-    oa.created_at.localeCompare(ob.created_at) ||
+    byText(oa.start_date, ob.start_date) ||
+    byText(oa.created_at, ob.created_at) ||
     Number(!hasMeaningfulCurve(a.pk)) - Number(!hasMeaningfulCurve(b.pk)) ||
-    a.compoundId.localeCompare(b.compoundId)
+    byText(a.compoundId, b.compoundId)
   )
 }
 

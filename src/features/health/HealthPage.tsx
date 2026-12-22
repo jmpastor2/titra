@@ -5,6 +5,7 @@ import { useSearchParams } from 'react-router-dom'
 import { usePatientScope } from '@/app/scope'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Button } from '@/components/ui/Button'
+import { Later } from '@/components/ui/Later'
 import { SectionTitle } from '@/components/ui/primitives'
 import { useProtocols } from '@/data/hooks'
 import { OutlookCard } from '@/features/outlook/OutlookPage'
@@ -83,41 +84,43 @@ export function HealthPage({ embedded = false }: { embedded?: boolean }) {
 
       <ProgressSummary />
 
-      <SectionTitle>{t('progress.evolution')}</SectionTitle>
-      <EvolutionTabs<Tab>
-        value={tab}
-        onChange={changeTab}
-        className="mb-3"
-        options={[
-          { value: 'wellbeing', label: t('progress.wellbeing') },
-          { value: 'body', label: t('progress.body') },
-          { value: 'symptoms', label: t('symptoms.title') },
-          { value: 'labs', label: t('health.labs') },
-        ]}
-      />
+      <Later>
+        <SectionTitle>{t('progress.evolution')}</SectionTitle>
+        <EvolutionTabs<Tab>
+          value={tab}
+          onChange={changeTab}
+          className="mb-3"
+          options={[
+            { value: 'wellbeing', label: t('progress.wellbeing') },
+            { value: 'body', label: t('progress.body') },
+            { value: 'symptoms', label: t('symptoms.title') },
+            { value: 'labs', label: t('health.labs') },
+          ]}
+        />
 
-      {(tab === 'wellbeing' || tab === 'body') && (
-        <div className="mb-3">
-          <RangePicker
-            value={scope.range}
-            onChange={setRange}
-            hasCycle={scope.cycle !== null}
-            from={scope.window.from}
-          />
-        </div>
-      )}
-
-      <div role="tabpanel">
-        {tab === 'wellbeing' && <WellbeingTab scope={scope} />}
-        {tab === 'body' && (
-          <div className="flex flex-col gap-6">
-            <MeasurementsTab scope={scope} />
-            <LeanTab />
+        {(tab === 'wellbeing' || tab === 'body') && (
+          <div className="mb-3">
+            <RangePicker
+              value={scope.range}
+              onChange={setRange}
+              hasCycle={scope.cycle !== null}
+              from={scope.window.from}
+            />
           </div>
         )}
-        {tab === 'symptoms' && <SymptomsTab onAdd={() => setSheet('symptom')} />}
-        {tab === 'labs' && <LabsTab onAdd={() => setSheet('lab')} />}
-      </div>
+
+        <div role="tabpanel">
+          {tab === 'wellbeing' && <WellbeingTab scope={scope} />}
+          {tab === 'body' && (
+            <div className="flex flex-col gap-6">
+              <MeasurementsTab scope={scope} />
+              <LeanTab />
+            </div>
+          )}
+          {tab === 'symptoms' && <SymptomsTab onAdd={() => setSheet('symptom')} />}
+          {tab === 'labs' && <LabsTab onAdd={() => setSheet('lab')} />}
+        </div>
+      </Later>
 
       <LogMeasurementSheet open={sheet === 'measure'} onClose={() => setSheet(null)} />
       <LogSymptomSheet open={sheet === 'symptom'} onClose={() => setSheet(null)} />

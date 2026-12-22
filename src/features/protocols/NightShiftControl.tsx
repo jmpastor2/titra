@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next'
 import { Segmented } from '@/components/ui/primitives'
 import { useLocale } from '@/lib/useLocale'
 import { WEEK, type Draft } from './draft'
+import { fmtWeekday } from '@/lib/format'
 
 /**
  * Shown when a time falls in the small hours (before 06:00): is it the night of the day
@@ -30,10 +31,7 @@ export function NightShiftControl({
       : isValid(start)
         ? start.getDay()
         : 1
-  const name = (d: number) =>
-    new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', { weekday: 'long' }).format(
-      new Date(2026, 2, 1 + (d % 7)), // 2026-03-01 is a Sunday
-    )
+  const name = (d: number) => fmtWeekday(d, locale, 'long')
 
   return (
     // A question about the times above: part of the same block, no panel of its own.

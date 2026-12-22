@@ -8,6 +8,7 @@ import { addDays, startOfDay } from 'date-fns'
 import type { InventoryRow } from '@/data/database.types'
 import { effectiveExpiry, IN_USE_DAYS } from './alerts'
 import { concentrationOf, remainingOf, type VialRunway } from './vials'
+import { byText } from '@/lib/compare'
 
 const EPS = 1e-9
 
@@ -30,9 +31,9 @@ function orderOfUse(vials: readonly InventoryRow[], compoundId: string): Invento
     .toSorted(
       (a, b) =>
         ready(a) - ready(b) ||
-        (a.opened_at ?? '9999').localeCompare(b.opened_at ?? '9999') ||
-        (a.expires_at ?? '9999').localeCompare(b.expires_at ?? '9999') ||
-        a.created_at.localeCompare(b.created_at),
+        byText(a.opened_at ?? '9999', b.opened_at ?? '9999') ||
+        byText(a.expires_at ?? '9999', b.expires_at ?? '9999') ||
+        byText(a.created_at, b.created_at),
     )
 }
 

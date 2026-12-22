@@ -8,6 +8,7 @@ import { protocolCompoundIds } from '@/data/mappers'
 import type { DoseUnit } from '@/domain/types'
 import { HEAT_WEEKS } from './heatmap'
 import { asDoseUnit } from './progress'
+import { byText } from '@/lib/compare'
 
 export interface CompoundTotal {
   compoundId: string
@@ -37,7 +38,7 @@ export function cumulativeDoses(
 ): CompoundTotal[] {
   const unitOf = new Map<string, DoseUnit>()
   const order = new Map<string, number>()
-  const byStart = protocols.toSorted((a, b) => a.start_date.localeCompare(b.start_date))
+  const byStart = protocols.toSorted((a, b) => byText(a.start_date, b.start_date))
   for (const row of [...byStart.filter((p) => p.status === 'active'), ...byStart]) {
     for (const id of protocolCompoundIds(row)) {
       if (!unitOf.has(id)) unitOf.set(id, asDoseUnit(row.unit))

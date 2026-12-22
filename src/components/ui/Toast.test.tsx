@@ -28,7 +28,7 @@ describe('Toast', () => {
     setup(<Fire message="Guardado" />)
     fire('Guardado')
     expect(screen.getByRole('status')).toHaveTextContent('Guardado')
-    wait(3300)
+    wait(3500)
     expect(screen.queryByRole('status')).toBeNull()
   })
 
@@ -38,7 +38,10 @@ describe('Toast', () => {
     fire('Hecho')
     expect(screen.getByRole('status')).toHaveTextContent('Hecho')
     fireEvent.click(screen.getByRole('button', { name: 'Deshacer' }))
+    // On its way out it no longer answers: a second tap must not undo twice.
+    fireEvent.click(screen.getByRole('button', { name: 'Deshacer' }))
     expect(options.action.onAction).toHaveBeenCalledTimes(1)
+    wait(200)
     expect(screen.queryByRole('status')).toBeNull()
   })
 

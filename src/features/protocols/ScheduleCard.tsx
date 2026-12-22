@@ -8,7 +8,7 @@ import { Segmented } from '@/components/ui/primitives'
 import { compoundColor } from '@/content/substanceColor'
 import { ownerDay, scheduledDoses } from '@/domain/dosing/schedule'
 import type { ProtocolLike, ScheduleStep } from '@/domain/types'
-import { toDateInputValue } from '@/lib/format'
+import { toDateInputValue, fmtWeekday } from '@/lib/format'
 import { useLocale } from '@/lib/useLocale'
 import { blurOnEnter } from './blurOnEnter'
 import { WEEK, type Draft, type ScheduleMode } from './draft'
@@ -41,10 +41,7 @@ export function ScheduleCard({
   const { t } = useTranslation()
   const { locale } = useLocale()
 
-  const weekdayShort = (d: number) =>
-    new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', { weekday: 'narrow' }).format(
-      new Date(2026, 2, 1 + d), // 2026-03-01 is a Sunday
-    )
+  const weekdayShort = (d: number) => fmtWeekday(d, locale)
 
   const week = useMemo(() => {
     const doseStep = steps.find((s) => !s.pause)

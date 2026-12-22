@@ -2,7 +2,13 @@
   "app": {
     "name": "Titra",
     "tagline": "Your peptide control",
-    "disclaimer": "Titra is a logging and reference tool. It does not replace your clinician's judgement or recommend doses. Curves are estimates from population pharmacokinetic models."
+    "disclaimer": "Titra is a logging and reference tool. It does not replace your clinician's judgement or recommend doses. Curves are estimates from population pharmacokinetic models.",
+    "screenError": {
+      "title": "This screen failed",
+      "hint": "What you have saved is safe. Load it again; if it keeps happening, try from Today.",
+      "reload": "Load again",
+      "home": "Go to Today"
+    }
   },
   "common": {
     "save": "Save",

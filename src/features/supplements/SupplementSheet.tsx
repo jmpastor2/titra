@@ -13,6 +13,7 @@ import { useDeleteSupplement, useSaveSupplement } from '@/data/hooks'
 import { useLocale } from '@/lib/useLocale'
 import { ChoicePills } from '@/features/inventory/ChoicePills'
 import { KIND_UNIT, SUPPLEMENT_KINDS, SUPPLEMENT_UNITS, type SupplementPreset } from './presets'
+import { fmtWeekday } from '@/lib/format'
 
 /** ISO weekdays, Monday first. */
 const WEEK = [1, 2, 3, 4, 5, 6, 7] as const
@@ -68,10 +69,7 @@ export function SupplementSheet({
   const amountOk = amount === null || (Number.isFinite(amount) && amount > 0)
   const valid =
     d.name.trim().length > 0 && amountOk && d.times.every((x) => /^\d{2}:\d{2}$/.test(x))
-  const weekdayShort = (iso: number) =>
-    new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', { weekday: 'narrow' }).format(
-      new Date(2026, 2, 1 + iso), // 2026-03-02 is a Monday
-    )
+  const weekdayShort = (iso: number) => fmtWeekday(iso, locale)
 
   async function submit() {
     if (!valid) return

@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Link, useSearchParams } from 'react-router-dom'
 import { usePatientScope } from '@/app/scope'
+import { Later } from '@/components/ui/Later'
 import { SectionTitle, Skeleton } from '@/components/ui/primitives'
 import type { InventoryRow } from '@/data/database.types'
 import { useInventory } from '@/data/hooks'
@@ -183,28 +184,30 @@ export function TodayPage({ embedded = false }: { embedded?: boolean }) {
       {!readOnly && <StockNotice alerts={stock.alerts} />}
       {!readOnly && hasProtocols && reminders.loaded && !reminders.enabled && <RemindersNotice />}
 
-      {!readOnly && <QuickLog className="mt-2" omit={omit} max={QUICK_TILES} />}
+      <Later>
+        {!readOnly && <QuickLog className="mt-2" omit={omit} max={QUICK_TILES} />}
 
-      {(exposure.isPending || tracked.length > 0) && (
-        <section aria-label={t('today.levels')}>
-          <SectionTitle
-            action={
-              !readOnly && (
-                <Link to="/protocols" className="spec text-signal">
-                  {t('today.manage')}
-                </Link>
-              )
-            }
-          >
-            {t('today.levels')}
-          </SectionTitle>
-          {exposure.isPending ? <LevelsCardSkeleton /> : <LevelsCard items={tracked} />}
-        </section>
-      )}
+        {(exposure.isPending || tracked.length > 0) && (
+          <section aria-label={t('today.levels')}>
+            <SectionTitle
+              action={
+                !readOnly && (
+                  <Link to="/protocols" className="spec text-signal">
+                    {t('today.manage')}
+                  </Link>
+                )
+              }
+            >
+              {t('today.levels')}
+            </SectionTitle>
+            {exposure.isPending ? <LevelsCardSkeleton /> : <LevelsCard items={tracked} />}
+          </section>
+        )}
 
-      <p className="px-2 pb-2 pt-3 text-center text-[11px] leading-relaxed text-muted">
-        {t('app.disclaimer')}
-      </p>
+        <p className="px-2 pb-2 pt-3 text-center text-[11px] leading-relaxed text-muted">
+          {t('app.disclaimer')}
+        </p>
+      </Later>
 
       <LogDoseSheet
         // A reminder tapped while the sheet is open switches it to that protocol.

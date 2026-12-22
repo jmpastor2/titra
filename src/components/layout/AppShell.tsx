@@ -1,6 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { WifiOff } from 'lucide-react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useLayoutEffect, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigate, Outlet, useLocation, useNavigationType } from 'react-router-dom'
 import { PatientScopeProvider } from '@/app/scope'
@@ -10,6 +10,7 @@ import { accessVerdict, useAccess } from '@/features/access/data'
 import { useSession } from '@/features/auth/SessionProvider'
 import { ReminderAgent } from '@/features/reminders/useReminders'
 import { useOnline } from '@/lib/useOnline'
+import { NavProgress } from './NavProgress'
 import { Splash } from './Splash'
 import { TabBar } from './TabBar'
 
@@ -46,6 +47,7 @@ export function AppShell() {
       value={{ patientId: p.id, patient: p, isSelf: true, readOnly: false, canPrescribe: false }}
     >
       <div className="min-h-dvh">
+        <NavProgress />
         {!online && (
           <div className="safe-top flex items-center justify-center gap-2 bg-warn-soft px-4 py-1.5 text-[12.5px] font-medium text-warn">
             <WifiOff className="size-3.5" /> {t('common.offline')}
@@ -70,7 +72,8 @@ function useScrollMemory() {
   const navType = useNavigationType()
   const positions = useRef(new Map<string, number>())
 
-  useEffect(() => {
+  // Before the paint, so the picture the transition takes of the new screen is of the right part.
+  useLayoutEffect(() => {
     const key = location.key
     const saved = positions.current.get(key)
     window.scrollTo(0, navType === 'POP' && saved !== undefined ? saved : 0)

@@ -17,6 +17,7 @@ import { useLocale } from '@/lib/useLocale'
 import { useNow } from '@/lib/useNow'
 import { SUPPLEMENT_PRESETS, type SupplementPreset } from './presets'
 import { SupplementSheet } from './SupplementSheet'
+import { fmtWeekday } from '@/lib/format'
 
 /** Days the per-supplement constancy is measured over. */
 const CONSTANCY_DAYS = 14
@@ -196,13 +197,7 @@ function SupplementItem({
   const days =
     s.weekdays.length === 0
       ? t('supplements.everyDay')
-      : s.weekdays
-          .map((iso) =>
-            new Intl.DateTimeFormat(locale === 'es' ? 'es-ES' : 'en-US', {
-              weekday: 'short',
-            }).format(new Date(2026, 2, 1 + iso)),
-          )
-          .join(' ')
+      : s.weekdays.map((iso) => fmtWeekday(iso, locale, 'short')).join(' ')
   const pct = c.planned > 0 ? Math.round((c.taken / c.planned) * 100) : null
 
   return (

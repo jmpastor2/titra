@@ -11,6 +11,7 @@ import { concentrationFor, isBlend, vialHas } from '@/features/inventory/vials'
 import { fitOf, type Fit } from './delta'
 import { shortNames } from './substanceNames'
 import type { WeekCell } from './week'
+import { byText } from '@/lib/compare'
 
 /** One administration: a single row, or every row of a same-syringe stack or blend. */
 export interface Administration {
@@ -40,7 +41,7 @@ export function groupAdministrations(rows: readonly DoseRow[]): Administration[]
       (x, y) =>
         Number(Boolean(y.inventory_id)) - Number(Boolean(x.inventory_id)) ||
         Number(y.dose_mg) - Number(x.dose_mg) ||
-        x.compound_id.localeCompare(y.compound_id),
+        byText(x.compound_id, y.compound_id),
     )
   return [...map.values()].toSorted((a, b) => b.at.getTime() - a.at.getTime())
 }

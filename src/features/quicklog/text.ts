@@ -3,12 +3,12 @@
  * change width while stepping, and "hace 2 días". See text.test.ts.
  */
 import type { TFunction } from 'i18next'
-import type { Locale } from '@/lib/format'
+import { numberFormat, type Locale } from '@/lib/format'
 import { daysAgo } from './readings'
 
 /** 77,0 rather than 77: every reading of a kind keeps the same number of digits. */
 export function fmtFixed(value: number, locale: Locale, digits: number): string {
-  return new Intl.NumberFormat(locale === 'es' ? 'es-ES' : 'en-US', {
+  return numberFormat(locale === 'es' ? 'es-ES' : 'en-US', {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   }).format(value)

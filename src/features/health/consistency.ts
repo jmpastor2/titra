@@ -3,11 +3,12 @@
  * dose adherence across every active protocol, in total and day by day. Pure; callers
  * pass `now`.
  */
-import { addDays, addHours, differenceInCalendarDays, startOfDay } from 'date-fns'
+import { addDays, addHours, differenceInCalendarDays, parseISO, startOfDay } from 'date-fns'
 import type { DoseRow, ProtocolRow } from '@/data/database.types'
 import { toDoseEvent, toProtocolLike } from '@/data/mappers'
 import { adherence } from '@/domain/dosing/schedule'
 import type { DoseEvent } from '@/domain/types'
+import { byText } from '@/lib/compare'
 
 const DAY_MS = 86_400_000
 
@@ -83,7 +84,7 @@ export function activeByCompound(protocols: readonly ProtocolRow[]): ProtocolRow
   const seen = new Set<string>()
   return protocols
     .filter((p) => p.status === 'active')
-    .toSorted((a, b) => a.start_date.localeCompare(b.start_date) || a.id.localeCompare(b.id))
+    .toSorted((a, b) => byText(a.start_date, b.start_date) || byText(a.id, b.id))
     .filter((p) => {
       if (seen.has(p.compound_id)) return false
       seen.add(p.compound_id)
@@ -108,13 +109,19 @@ export interface AdherenceTotal {
 }
 
 interface Prepared {
+  /** Midnight of its first day: before it, nothing was due. */
+  start: Date
   like: ReturnType<typeof toProtocolLike>
   history: DoseEvent[]
 }
 
 function prepare(protocols: readonly ProtocolRow[], doses: readonly DoseRow[]): Prepared[] {
   return activeByCompound(protocols)
-    .map((row) => ({ like: toProtocolLike(row), history: protocolHistory(row, doses) }))
+    .map((row) => ({
+      start: startOfDay(parseISO(row.start_date)),
+      like: toProtocolLike(row),
+      history: protocolHistory(row, doses),
+    }))
     .filter((p) => p.like.steps.length > 0)
 }
 
@@ -122,6 +129,7 @@ function total(prepared: readonly Prepared[], now: Date, windowDays: number): Ad
   let taken = 0
   let expected = 0
   for (const p of prepared) {
+    if (now < p.start) continue
     const a = adherence(p.like, p.history, now, windowDays)
     taken += a.taken
     expected += a.expected

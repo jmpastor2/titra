@@ -3,6 +3,7 @@ import type { Database, InventoryRow } from '@/data/database.types'
 import { parseBlend } from '@/data/mappers'
 import type { DrawPart } from '@/domain/dosing/draw'
 import { vialConcentration } from '@/domain/dosing/reconstitution'
+import { byText } from '@/lib/compare'
 
 /**
  * What the syringe maths read from a vial. A vial that is not saved yet (the form being
@@ -139,9 +140,7 @@ export function activeVial(
   const rank = (v: InventoryRow) => (pastUse(v, now) ? 2 : concentrationOf(v) ? 0 : 1)
   const candidates = vials
     .filter((v) => vialHas(v, compoundId) && !v.archived && Number(v.remaining_mg) > 0)
-    .toSorted(
-      (a, b) => rank(a) - rank(b) || (a.opened_at ?? '9999').localeCompare(b.opened_at ?? '9999'),
-    )
+    .toSorted((a, b) => rank(a) - rank(b) || byText(a.opened_at ?? '9999', b.opened_at ?? '9999'))
   const preferred = candidates[0]
   if (!preferred || !(neededMg !== undefined && neededMg > 0)) return preferred
   const covers = (v: InventoryRow) => remainingOf(v, compoundId) >= neededMg - EPS
@@ -328,5 +327,5 @@ export function latestVialOf(
 ): InventoryRow | undefined {
   return vials
     .filter((v) => v.compound_id === compoundId)
-    .toSorted((a, b) => b.created_at.localeCompare(a.created_at))[0]
+    .toSorted((a, b) => byText(b.created_at, a.created_at))[0]
 }

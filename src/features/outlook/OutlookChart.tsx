@@ -182,7 +182,13 @@ const OutlookLayers = memo(function OutlookLayers({
     <>
       <defs>
         <clipPath id={clipId}>
-          <rect x={box.x0} y={box.y0 - 2} width={box.width} height={box.height + 4} />
+          <rect
+            className="clip-reveal"
+            x={box.x0}
+            y={box.y0 - 2}
+            width={box.width}
+            height={box.height + 4}
+          />
         </clipPath>
       </defs>
 

@@ -9,6 +9,7 @@ import { useTranslation } from 'react-i18next'
 import { usePatientScope } from '@/app/scope'
 import { Kpi } from '@/components/kpi/Kpi'
 import { Ticks } from '@/components/kpi/Ticks'
+import { Later } from '@/components/ui/Later'
 import { SectionTitle, Skeleton } from '@/components/ui/primitives'
 import type { MeasurementKind } from '@/data/database.types'
 import { useDoses, useMeasurements, useProtocols, useSymptoms } from '@/data/hooks'
@@ -236,11 +237,13 @@ export function ProgressSummary() {
             prev28={dosing.prev28}
             hasProtocols={dosing.active > 0}
           />
-          <CumulativeCard totals={totals} />
+          <Later>
+            <CumulativeCard totals={totals} />
+          </Later>
         </div>
       )}
 
-      {!pending && <WeekCard items={items} />}
+      <Later>{!pending && <WeekCard items={items} />}</Later>
 
       <LogMeasurementSheet
         open={sheet !== null}
