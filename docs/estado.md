@@ -117,6 +117,14 @@ Publicado en https://jmpastor2.github.io/titra/ (GitHub Pages, despliegue por Ac
   `scripts/brand.py`. El botón «Registrar» de Registro se encoge al leer. En el iPhone el icono y el arranque solo
   cambian al quitar la app de la pantalla de inicio y volver a añadirla.
 
+- Pulido de navegación y arranque (2026-12-23):
+  - Volver atrás ya no da un tirón: el navegador movía el desplazamiento de la pantalla que se iba antes de que saliera.
+    Ahora lo lleva la app (`history.scrollRestoration = 'manual'`, `app/navigation.ts`).
+  - La flecha de atrás vuelve a la pantalla desde la que se entró, sea cual sea (`canStepBack`), no a una fija.
+  - Fuera del paquete las partes de Supabase que no se usan, tiempo real y ficheros (`lib/supabaseUnused.ts`, alias en
+    `vite.config.ts`): 84 kB menos que leer en cada arranque. El inglés se baja solo si se elige (74 kB más).
+  - Ciclos y Futuro esperan a tener todas las cifras: nada se mueve cuando ya se está leyendo.
+
 ## Pendiente
 
 1. Probar el teclado de las hojas (viales, agua) en el iPhone real.

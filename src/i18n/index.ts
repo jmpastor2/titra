@@ -1,22 +1,33 @@
-import i18n from 'i18next'
+import i18n, { type BackendModule } from 'i18next'
 import LanguageDetector from 'i18next-browser-languagedetector'
 import { initReactI18next } from 'react-i18next'
-import en from './en.json'
 import es from './es.json'
 
 export const SUPPORTED_LOCALES = ['es', 'en'] as const
 export type AppLocale = (typeof SUPPORTED_LOCALES)[number]
 
-export const resources = {
-  es: { translation: es },
-  en: { translation: en },
-} as const
+/** Spanish comes with the app, and is what shows if anything fails; English, only when chosen. */
+const onDemand: BackendModule = {
+  type: 'backend',
+  init: () => undefined,
+  read: (language, _namespace, done) => {
+    if (language !== 'en') return done(null, {})
+    void import('./en.json').then(
+      (m) => done(null, m.default),
+      (e: Error) => done(e, null),
+    )
+  },
+}
 
-void i18n
+/** Settles when the texts of the language in use are here. In Spanish, at once. */
+export const i18nReady: Promise<unknown> = i18n
+  .use(onDemand)
   .use(LanguageDetector)
   .use(initReactI18next)
   .init({
-    resources,
+    resources: { es: { translation: es } },
+    partialBundledLanguages: true,
+    react: { useSuspense: false },
     fallbackLng: 'es',
     supportedLngs: SUPPORTED_LOCALES,
     nonExplicitSupportedLngs: true,

@@ -72,7 +72,13 @@ export function useCyclesData(now: Date): CyclesData {
     [views, doses.data],
   )
   const knownSince = useMemo(() => subDays(startOfDay(now), DOSE_WINDOW_DAYS), [now])
-  const statsState = doses.data ? 'ready' : doses.isError ? 'error' : 'pending'
+  // The weight counts too: arriving later it added a column and moved the ones already read.
+  const statsState =
+    doses.isError && !doses.data
+      ? 'error'
+      : doses.data && !measurements.isLoading
+        ? 'ready'
+        : 'pending'
 
   const inputOf = useCallback(
     (view: CycleView): CycleInput => ({

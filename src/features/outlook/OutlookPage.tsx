@@ -148,7 +148,7 @@ export function OutlookPage() {
         </>
       )}
 
-      {model.items.length > 0 && (
+      {!loading && model.items.length > 0 && (
         <p className="flex gap-2 px-1 text-[12px] leading-relaxed text-muted">
           <Info className="mt-[3px] size-3.5 shrink-0" aria-hidden />
           <span>{t('outlook.disclaimer.body')}</span>
