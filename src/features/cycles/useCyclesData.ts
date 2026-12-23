@@ -120,7 +120,10 @@ export function useCyclesData(now: Date): CyclesData {
   const past = useMemo(() => entries.filter((e) => !isCurrent(e.view.row.status)), [entries])
 
   return {
-    isPending: protocols.isPending,
+    // One wait for everything a card shows (they are read at the same time): figures, units of the
+    // vial and comparison used to come in one by one and push the cards below.
+    isPending:
+      protocols.isPending || doses.isLoading || measurements.isLoading || inventory.isLoading,
     isError: protocols.isError && !protocols.data,
     statsState,
     current,
